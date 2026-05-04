@@ -10,21 +10,21 @@
   const dialogosBienvenida = [
     "¡Hola Noraaa! ✨ Soy Estela, un hada de la música POP.",
     "Hoy es un día súper especial: ¡es tu cumpleaños! 🎂",
-    "Te he preparado cuatro mini retos chulísimos solo para ti.",
-    "Cuando los superes los cuatro, se desbloqueará tu regalo final 🎁",
+    "Te he preparado tres mini retos chulísimos solo para ti.",
+    "Cuando los superes los tres, se desbloqueará tu regalo final 🎁",
     "Pulsa una tarjeta y empezamos. ¡Vas a brillar como una estrella! ⭐"
   ];
 
   // Versión cuando ya ha completado todo
   const dialogosFinal = [
-    "¡Lo conseguiste, Nora! 🌟 Has superado los cuatro retos.",
+    "¡Lo conseguiste, Nora! 🌟 Has superado los tres retos.",
     "Pulsa el regalo final dorado para ver lo que te espera 🎁"
   ];
 
   // ---------- RENDER ESTADO ----------
   function actualizarEstado() {
     const p = progreso.cargar();
-    const claves = ['juego1', 'juego2', 'juego3', 'comic'];
+    const claves = ['juego1', 'juego2', 'juego3'];
     claves.forEach(k => {
       const tarjeta = document.querySelector(`[data-reto="${k}"]`);
       const estado  = document.querySelector(`[data-estado="${k}"]`);

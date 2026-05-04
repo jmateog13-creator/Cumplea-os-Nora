@@ -273,46 +273,57 @@ body {
 }
 
 .regalo-video-marco {
-  width: 100%;
-  max-width: 900px;
+  width: min(90vw, 400px);
   background: var(--col-papel);
   border: 5px solid var(--col-oro);
   border-radius: var(--r-grande);
   overflow: hidden;
   box-shadow: 0 10px 40px rgba(43, 20, 80, 0.3);
   position: relative;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 9 / 16;
 }
 #regalo-video {
   width: 100%;
   height: 100%;
   display: block;
   background: #000;
+  object-fit: cover;
 }
-.regalo-video-fallback {
+#regalo-video { position: relative; z-index: 1; }
+
+.regalo-video-portada {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  text-align: center;
-  padding: 24px;
-  background: linear-gradient(170deg, #fff5fb, #f3e6ff);
+  gap: 16px;
+  background: linear-gradient(160deg, #ffe0f3, #f5dcff 50%, #d8c4ff);
+  cursor: pointer;
+  transition: opacity 0.4s ease;
 }
-#regalo-video { position: relative; z-index: 1; }
-.regalo-video-fallback h3 {
+.regalo-video-portada.oculta {
+  opacity: 0;
+  pointer-events: none;
+}
+.portada-icono {
+  font-size: 5rem;
+  animation: portada-late 1.8s infinite ease-in-out;
+}
+@keyframes portada-late {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.12); }
+}
+.portada-texto {
   font-family: 'Pacifico', cursive;
+  font-size: clamp(1.1rem, 4vw, 1.5rem);
   color: var(--col-rosa);
-  font-size: 1.6rem;
-  margin: 0 0 12px;
-}
-.regalo-video-fallback code {
-  background: rgba(180, 120, 255, 0.15);
-  padding: 2px 8px;
-  border-radius: 6px;
-  font-family: monospace;
+  text-align: center;
+  line-height: 1.4;
+  margin: 0;
+  text-shadow: 0 3px 0 #fff;
 }
 
 .regalo-video-controles {

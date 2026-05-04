@@ -2108,7 +2108,7 @@ html, body {
 /* NPC fijo en partida — solo visible durante el juego */
 .npc-juego-cont {
   position: fixed;
-  bottom: 16px;
+  bottom: 110px;
   left: 16px;
   z-index: 90;
   pointer-events: none;

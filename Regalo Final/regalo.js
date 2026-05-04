@@ -9,7 +9,7 @@
   // ----- DIÁLOGOS DE ESTELA --------------------------------
   const dialogosCelebracion = [
     "¡NORAAA! 🎉 Lo has petado.",
-    "Has superado los cuatro retos de tu cumpleaños 💖",
+    "Has superado los tres retos de tu cumpleaños 💖",
     "Aquí abajo tienes tu regalo final esperándote.",
     "¡Pulsa la caja para abrirlo, estrella! 🌟"
   ];
@@ -20,7 +20,7 @@
     document.body.innerHTML = `
       <main style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;">
         <h1 style="font-family:'Pacifico',cursive;color:#ff6bb5;font-size:2.4rem;">🔒 Aún no, Nora</h1>
-        <p style="font-size:1.2em;font-weight:700;max-width:500px;">Tienes que completar los cuatro retos antes de abrir el regalo.</p>
+        <p style="font-size:1.2em;font-weight:700;max-width:500px;">Tienes que completar los tres retos antes de abrir el regalo.</p>
         <a href="../index.html" style="margin-top:18px;background:linear-gradient(135deg,#ff6bb5,#b478ff);color:white;padding:14px 28px;border-radius:999px;font-weight:800;text-decoration:none;box-shadow:0 5px 0 #91337a;">⟵ Volver al hub</a>
       </main>
     `;
@@ -39,10 +39,17 @@
   // El fallback siempre está debajo: si el vídeo carga, lo tapa; si no, se ve la ayuda.
   function cargarVideo() {
     const video = document.getElementById('regalo-video');
-    const promesa = video.play();
-    if (promesa && promesa.catch) {
-      promesa.catch(() => { /* el usuario tendrá que pulsar play */ });
+    const portada = document.getElementById('video-portada');
+    video.load();
+    function ocultarPortada() {
+      portada.classList.add('oculta');
+      video.removeEventListener('play', ocultarPortada);
     }
+    portada.addEventListener('click', () => {
+      portada.classList.add('oculta');
+      video.play().catch(() => {});
+    });
+    video.addEventListener('play', ocultarPortada);
   }
 
   // ----- CONFETI -------------------------------------------

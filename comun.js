@@ -16,7 +16,6 @@
     juego1: false,   // Alquimista (maga)
     juego2: false,   // Maki-Notes (chef)
     juego3: false,   // Rosa dels Sons (pirata)
-    comic: false,    // Cómic + cuestionario
     regaloVisto: false
   };
 
@@ -48,7 +47,7 @@
 
   function todoCompleto() {
     const p = cargar();
-    return p.juego1 && p.juego2 && p.juego3 && p.comic;
+    return p.juego1 && p.juego2 && p.juego3;
   }
 
   // ----------------------------------------------------------

@@ -126,7 +126,7 @@ body {
 .hub-retos {
   display: grid;
   gap: clamp(20px, 2.5vw, 28px);
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 /* El regalo final ocupa todo el ancho debajo */
 .hub-retos .reto-final {
