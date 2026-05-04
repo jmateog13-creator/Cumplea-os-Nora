@@ -1,0 +1,390 @@
+/* ============================================================
+   CUMPLEAÑOS DE NORA · Estilos comunes
+   Paleta pop pastel + componente NPC "Estela"
+   ============================================================ */
+
+:root {
+  --col-rosa:    #ff6bb5;
+  --col-rosa-2:  #ff97cf;
+  --col-lila:    #b478ff;
+  --col-lila-2:  #d8b8ff;
+  --col-oro:     #ffd166;
+  --col-cielo:   #8ee9ff;
+  --col-noche:   #2b1450;
+  --col-papel:   #fff5fb;
+  --col-mar:     #6a3fb5;
+
+  --sombra-suave: 0 6px 20px rgba(43, 20, 80, 0.15);
+  --sombra-fuerte: 0 12px 40px rgba(43, 20, 80, 0.30);
+
+  --r-pequeno: 12px;
+  --r-medio:   20px;
+  --r-grande:  32px;
+
+  --fs-base: clamp(15px, 1.6vw, 18px);
+}
+
+/* Tipografías Google Fonts (cargar en HTML) */
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Quicksand', 'Comic Sans MS', system-ui, sans-serif;
+  font-size: var(--fs-base);
+  color: var(--col-noche);
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+
+img, svg { max-width: 100%; }
+
+/* ============================================================
+   NPC ESTELA · bocadillo embebido
+   ============================================================ */
+.npc-estela {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  animation: npc-aparece 0.6s ease-out;
+}
+
+@keyframes npc-aparece {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.npc-avatar {
+  flex: 0 0 auto;
+  width: clamp(180px, 32vw, 280px);
+  height: clamp(220px, 38vw, 340px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+  filter: drop-shadow(0 10px 18px rgba(43, 20, 80, 0.3));
+  animation: npc-flota 3s infinite ease-in-out;
+}
+
+@keyframes npc-flota {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+.npc-avatar::before,
+.npc-avatar::after {
+  content: '✨';
+  position: absolute;
+  font-size: 2rem;
+  animation: npc-brilla 2s infinite ease-in-out;
+  z-index: 2;
+  pointer-events: none;
+}
+.npc-avatar::before { top: 8px; right: -8px; }
+.npc-avatar::after  { bottom: 30px; left: -12px; animation-delay: 1s; }
+
+@keyframes npc-brilla {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
+  50%      { transform: scale(1.3) rotate(15deg); opacity: 1; }
+}
+
+.estela-img, .estela-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.npc-bocadillo {
+  flex: 1 1 auto;
+  background: var(--col-papel);
+  border-radius: var(--r-medio);
+  padding: 16px 20px;
+  position: relative;
+  box-shadow: var(--sombra-suave);
+  border: 3px solid var(--col-rosa-2);
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Pico del bocadillo */
+.npc-bocadillo::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  bottom: 30px;
+  width: 0;
+  height: 0;
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+  border-right: 16px solid var(--col-rosa-2);
+}
+.npc-bocadillo::after {
+  content: '';
+  position: absolute;
+  left: -10px;
+  bottom: 32px;
+  width: 0;
+  height: 0;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  border-right: 12px solid var(--col-papel);
+}
+
+.npc-nombre {
+  font-family: 'Pacifico', 'Comic Sans MS', cursive;
+  color: var(--col-rosa);
+  font-size: 1.15em;
+  letter-spacing: 0.5px;
+}
+
+.npc-texto {
+  font-size: 1.05em;
+  line-height: 1.45;
+  color: var(--col-noche);
+  flex: 1;
+}
+
+.npc-texto.npc-anim {
+  animation: npc-fade 0.35s ease-out;
+}
+@keyframes npc-fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.npc-controles {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.npc-btn {
+  background: linear-gradient(135deg, var(--col-rosa), var(--col-lila));
+  color: white;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 1em;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 4px 0 #b14878;
+}
+.npc-btn:hover { transform: translateY(-1px); box-shadow: 0 5px 0 #b14878; }
+.npc-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #b14878; }
+
+/* ============================================================
+   NPC FIJO estilo RPG (en una esquina del juego)
+   ============================================================ */
+.npc-fijo {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+  user-select: none;
+}
+.npc-fijo-avatar {
+  flex: 0 0 auto;
+  width: clamp(110px, 16vw, 170px);
+  height: clamp(140px, 20vw, 220px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  filter: drop-shadow(0 8px 12px rgba(43, 20, 80, 0.35));
+  animation: npc-fijo-flota 3s infinite ease-in-out;
+}
+.npc-fijo-avatar .estela-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+@keyframes npc-fijo-flota {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+.npc-fijo-bocadillo {
+  background: var(--col-papel);
+  border: 3px solid var(--col-rosa);
+  border-radius: var(--r-medio);
+  padding: 10px 14px;
+  margin-bottom: 24px;
+  position: relative;
+  max-width: clamp(180px, 26vw, 280px);
+  box-shadow: var(--sombra-suave);
+}
+.npc-fijo-bocadillo::before {
+  content: '';
+  position: absolute;
+  left: -14px;
+  bottom: 18px;
+  width: 0;
+  height: 0;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  border-right: 14px solid var(--col-rosa);
+}
+.npc-fijo-bocadillo::after {
+  content: '';
+  position: absolute;
+  left: -8px;
+  bottom: 20px;
+  width: 0;
+  height: 0;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  border-right: 10px solid var(--col-papel);
+}
+.npc-fijo-nombre {
+  font-family: 'Pacifico', cursive;
+  color: var(--col-rosa);
+  font-size: 1em;
+  margin-bottom: 4px;
+}
+.npc-fijo-texto {
+  font-size: 0.92em;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--col-noche);
+  min-height: 1.3em;
+}
+.npc-fijo-bocadillo.npc-fijo-anim {
+  animation: npc-fijo-pop 0.35s ease-out;
+}
+@keyframes npc-fijo-pop {
+  0%   { transform: scale(0.92); opacity: 0.6; }
+  60%  { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+/* En móvil: NPC más pequeño y bocadillo arriba del avatar */
+@media (max-width: 640px) {
+  .npc-fijo-avatar { width: 90px; height: 110px; }
+  .npc-fijo-bocadillo { max-width: 170px; padding: 8px 10px; font-size: 0.9em; }
+}
+@media (max-width: 480px) {
+  .npc-fijo-avatar { width: 70px; height: 90px; }
+  .npc-fijo-bocadillo { max-width: 140px; }
+}
+
+/* Versión bocadillo flotante (para encima de los juegos) */
+.estela-flash-cont {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(20px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 9999;
+  max-width: min(92vw, 600px);
+}
+.estela-flash-cont.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.estela-flash-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--col-papel);
+  border: 3px solid var(--col-rosa);
+  border-radius: var(--r-medio);
+  padding: 10px 16px;
+  box-shadow: var(--sombra-fuerte);
+}
+.estela-flash-avatar {
+  flex: 0 0 auto;
+  width: 110px;
+  height: 130px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  filter: drop-shadow(0 6px 10px rgba(43, 20, 80, 0.35));
+}
+.estela-flash-texto {
+  font-size: 1em;
+  font-weight: 600;
+  color: var(--col-noche);
+  line-height: 1.3;
+}
+
+/* ============================================================
+   BOTONES "POP" reutilizables
+   ============================================================ */
+.btn-pop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--col-rosa), var(--col-lila));
+  color: white;
+  border: none;
+  border-radius: 999px;
+  padding: 14px 28px;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 800;
+  font-size: 1.05em;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  box-shadow: 0 5px 0 #91337a, 0 8px 24px rgba(255, 107, 181, 0.35);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.2s ease;
+}
+.btn-pop:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.btn-pop:active { transform: translateY(3px); box-shadow: 0 2px 0 #91337a; }
+
+.btn-pop.outline {
+  background: var(--col-papel);
+  color: var(--col-rosa);
+  border: 3px solid var(--col-rosa);
+  box-shadow: 0 5px 0 #d480a8;
+}
+
+.btn-pop.dorado {
+  background: linear-gradient(135deg, var(--col-oro), #ff9a00);
+  box-shadow: 0 5px 0 #b97400, 0 8px 24px rgba(255, 209, 102, 0.5);
+  color: #5b3a00;
+}
+
+.btn-pop:disabled {
+  filter: grayscale(0.6);
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ============================================================
+   RESPONSIVE NPC
+   ============================================================ */
+@media (max-width: 600px) {
+  .npc-estela {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .npc-bocadillo {
+    width: 100%;
+  }
+  .npc-bocadillo::before, .npc-bocadillo::after {
+    left: 50%;
+    top: -12px;
+    bottom: auto;
+    transform: translateX(-50%);
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-top: none;
+    border-bottom: 16px solid var(--col-rosa-2);
+  }
+  .npc-bocadillo::after {
+    top: -8px;
+    border-bottom: 12px solid var(--col-papel);
+  }
+}

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Cocina Pop · Cumple de Nora</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../comun.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Botón volver al hub -->
+  <a class="btn-volver-hub" href="../index.html" title="Volver al menú">⟵ Volver</a>
+
+  <div id="bar-bg" class="bar-bg"></div>
+  <div id="bar-vignette" class="bar-vignette"></div>
+
+  <div id="vapor"></div>
+
+  <button id="cog-btn" class="cog-btn" title="Configuración">⚙</button>
+
+  <div id="ach-toast" class="ach-toast"></div>
+
+  <!-- ============================================== -->
+  <!-- PANTALLA 1: LANDING                              -->
+  <!-- ============================================== -->
+  <section id="screen-landing" class="screen active">
+    <div class="landing-wrap">
+      <h1 class="title-neon" data-text="COCINA POP">
+        <span class="t-shadow">COCINA POP</span>
+        <span class="t-front">COCINA POP</span>
+      </h1>
+      <p class="subtitle">~ Concierto de notas en Tokio ~</p>
+      <p class="tagline">Atrapa las notas en la cinta con Estela</p>
+
+      <div class="zona-npc-intro" id="zona-npc-intro"></div>
+
+      <div class="cta">
+        <button class="btn btn-primary" data-go="levels">
+          <span class="btn-icon">🎤</span>
+          <span class="btn-label">¡EMPEZAR!</span>
+        </button>
+        <button class="btn btn-secondary" data-go="tutorial">
+          <span class="btn-icon">📖</span>
+          <span class="btn-label">CÓMO SE JUEGA</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================== -->
+  <!-- PANTALLA 2: TUTORIAL                            -->
+  <!-- ============================================== -->
+  <section id="screen-tutorial" class="screen">
+    <div class="panel glass tut-panel">
+      <header class="panel-head">
+        <h2>📖 Cómo se juega</h2>
+        <div class="tut-controls">
+          <span id="tut-step-label" class="tut-step-label">PASO 1 / 6</span>
+          <button class="btn-ghost" id="tut-skip">SALTAR ↦</button>
+          <button class="btn-ghost" data-go="landing">← Salir</button>
+        </div>
+      </header>
+
+      <div class="tut-room">
+        <div class="tut-chef-side">
+          <div class="tut-chef-wrap" id="tut-chef-wrap">
+            <!-- Aquí inyectaremos a Estela como chef -->
+          </div>
+          <div class="tut-bubble">
+            <div class="tut-bubble-name">ESTELA · CHEF POP 🌟</div>
+            <div class="tut-bubble-text" id="tut-text">Cargando...</div>
+            <button class="btn btn-primary tut-next-btn" id="tut-next" style="display:none">SIGUIENTE ▶</button>
+          </div>
+        </div>
+
+        <div class="tut-stage-area">
+          <div class="tut-mini-belt">
+            <div class="tut-mini-rail"></div>
+            <div class="tut-mini-pattern"></div>
+            <div class="tut-plate-slot" id="tut-plate-slot"></div>
+            <div class="tut-mini-trash">
+              <div class="tut-mini-trash-mouth"></div>
+              <span>BASURA</span>
+            </div>
+          </div>
+          <div class="tut-mini-tubes" id="tut-mini-tubes"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================== -->
+  <!-- PANTALLA 3: SELECTOR DE NIVELES                  -->
+  <!-- ============================================== -->
+  <section id="screen-levels" class="screen">
+    <div class="panel glass wide">
+      <header class="panel-head">
+        <h2>🍣 Tus 6 retos</h2>
+        <button class="btn-ghost" data-go="landing">← Atrás</button>
+      </header>
+      <p class="panel-sub">Completa cada turno para desbloquear el siguiente.</p>
+      <div id="level-grid" class="level-grid"></div>
+      <div class="level-legend">
+        <span><i class="dot dot-easy"></i> 1-2 · FA·LA·DO</span>
+        <span><i class="dot dot-easy"></i> 3 · DO·MI·SOL</span>
+        <span><i class="dot dot-mid"></i> 4 · 4 notas</span>
+        <span><i class="dot dot-mid"></i> 5 · 6 notas</span>
+        <span><i class="dot dot-hard"></i> 6 · ¡FINAL!</span>
+        <button class="btn-ghost danger" id="reset-progress">↺ Reiniciar progreso</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================== -->
+  <!-- PANTALLA 4: GAMEPLAY                             -->
+  <!-- ============================================== -->
+  <section id="screen-game" class="screen game-screen">
+    <header id="hud">
+      <div class="hud-cell">
+        <span class="hud-label">NIVEL</span>
+        <span class="hud-val" id="hud-level">01</span>
+      </div>
+      <div class="hud-cell">
+        <span class="hud-label">PUNTOS</span>
+        <div class="odometer" id="hud-score" data-value="0"></div>
+      </div>
+      <div class="hud-cell">
+        <span class="hud-label">VIDAS</span>
+        <span class="hud-val" id="hud-lives">♥♥♥♥♥</span>
+      </div>
+      <div class="hud-cell">
+        <span class="hud-label">PLATOS</span>
+        <span class="hud-val"><span id="hud-done">0</span>/<span id="hud-target">10</span></span>
+      </div>
+      <div class="hud-cell hud-vol">
+        <span class="hud-label">MÚSICA ♫</span>
+        <input type="range" id="hud-music" class="hud-slider" min="0" max="100"/>
+      </div>
+      <button class="btn-ghost" id="pause-game" title="Pausa (P)">❚❚ Pausa</button>
+      <button class="btn-ghost" id="quit-game">✕ Salir</button>
+    </header>
+
+    <!-- NPC fijo Estela chef (esquina inferior izquierda, fuera del belt) -->
+    <div class="npc-juego-cont" id="npc-juego-cont"></div>
+
+    <div id="kitchen">
+      <div id="chef-host" style="display:none">
+        <div class="chef-aura"></div>
+        <div id="chef" class="chef neutral"></div>
+        <div class="chef-base"></div>
+      </div>
+      <div id="led-strip-top"></div>
+      <div id="belt">
+        <div id="belt-rail"></div>
+        <div id="belt-pattern"></div>
+        <canvas id="particles"></canvas>
+        <div id="plates-layer"></div>
+        <div id="trash">
+          <div class="trash-mouth"></div>
+          <span>BASURA</span>
+        </div>
+        <div id="arm">
+          <div class="arm-stem"></div>
+          <div class="arm-claw">⌬</div>
+        </div>
+      </div>
+      <div id="led-strip-bot"></div>
+      <div id="tubes"></div>
+    </div>
+
+    <div id="combo-pop"></div>
+    <div id="flash"></div>
+
+    <!-- Pause / End overlay -->
+    <div id="overlay" class="overlay hidden">
+      <div class="overlay-card glass">
+        <h2 id="ov-title">PAUSA</h2>
+        <p id="ov-text"></p>
+        <div class="ov-stats" id="ov-stats"></div>
+        <div class="ov-actions">
+          <button class="btn btn-secondary" id="ov-retry">↻ Reintentar</button>
+          <button class="btn btn-primary" id="ov-next">▶ Siguiente nivel</button>
+          <button class="btn-ghost" id="ov-menu">Volver al mapa</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal final del juego (cuando completa nivel 6) -->
+    <div id="overlay-final" class="overlay hidden">
+      <div class="overlay-card glass">
+        <h2>🌟 ¡Lo conseguiste, Nora! 🌟</h2>
+        <p>Has terminado mi reto de chef pop.</p>
+        <p style="font-style:italic; color: var(--col-mar);">~ Reto 2 conseguido ~</p>
+        <div class="ov-actions">
+          <a class="btn btn-primary" href="../index.html">🏠 Volver al hub</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="countdown" class="hidden"><span id="cd-num">3</span></div>
+
+    <!-- Overlay de pausa -->
+    <div id="pause-overlay" class="overlay hidden">
+      <div class="overlay-card glass">
+        <h2>❚❚ PAUSA</h2>
+        <p>Cinta detenida. Pulsa CONTINUAR o la tecla P para seguir.</p>
+        <div class="ov-actions">
+          <button class="btn btn-primary" id="resume-game">▶ Continuar</button>
+          <button class="btn btn-secondary" id="pause-quit">Salir</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Panel de configuración -->
+  <div id="settings-panel" class="overlay hidden">
+    <div class="overlay-card glass">
+      <h2>⚙ Configuración</h2>
+      <div class="settings-grid">
+        <div class="setting-row">
+          <label>Volumen música</label>
+          <input type="range" id="vol-music" min="0" max="100" value="35"/>
+          <span class="vol-val" id="vol-music-val">35</span>
+        </div>
+        <div class="setting-row">
+          <label>Volumen efectos</label>
+          <input type="range" id="vol-sfx" min="0" max="100" value="80"/>
+          <span class="vol-val" id="vol-sfx-val">80</span>
+        </div>
+        <div class="setting-row">
+          <label>Sonido de la nota al acertar</label>
+          <input type="checkbox" id="opt-tones" checked/>
+        </div>
+        <div class="setting-row">
+          <label>Modo accesible (alto contraste)</label>
+          <input type="checkbox" id="opt-cb"/>
+        </div>
+        <div class="setting-row">
+          <label>Música de fondo</label>
+          <input type="checkbox" id="opt-music" checked/>
+        </div>
+      </div>
+      <div class="ov-actions">
+        <button class="btn btn-primary" id="settings-close">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../comun.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

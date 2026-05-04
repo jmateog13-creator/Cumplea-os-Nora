@@ -1,0 +1,1828 @@
+/* ================================================================
+   LA ROSA DELS SONS - Estils Pirates
+   ================================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --fusta-fosca: #3d2817;
+    --fusta-mitja: #6b4423;
+    --fusta-clara: #8b5a2b;
+    --fusta-or: #c9a227;
+    --or-brillant: #ffd700;
+    --or-vell: #b8860b;
+    --blau-mar-profund: #0a2540;
+    --blau-mar-mig: #1e4d7b;
+    --blau-mar-clar: #3a8fb7;
+    --blau-cel: #7ec8e3;
+    --blau-cel-clar: #a8dde6;
+    --vermell-sang: #8b1a1a;
+    --pergami: #f4e4bc;
+    --pergami-fosc: #d4b885;
+    --negre-bandera: #1a1a1a;
+    --verd-tresor: #4a7c4a;
+}
+
+body {
+    font-family: 'Georgia', 'Palatino', serif;
+    overflow: hidden;
+    background: #000;
+    user-select: none;
+    -webkit-user-select: none;
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+}
+
+/* ================================================================
+   ESCENARI GLOBAL — CEL + MAR + VAIXELL
+   ================================================================ */
+
+.escenari-global {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+}
+
+/* ============ CEL ============ */
+
+.cel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 55%;
+    background: linear-gradient(to bottom,
+        #ff9e5e 0%,
+        #f4a261 15%,
+        #e9c46a 30%,
+        #a8dde6 60%,
+        #7ec8e3 100%);
+    overflow: hidden;
+}
+
+.sol {
+    position: absolute;
+    top: 12%;
+    right: 15%;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff3a0 0%, #ffd700 50%, #ff9500 100%);
+    box-shadow:
+        0 0 40px rgba(255, 215, 0, 0.8),
+        0 0 80px rgba(255, 165, 0, 0.4);
+    animation: solPulsa 4s ease-in-out infinite;
+}
+
+@keyframes solPulsa {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+
+.nuvol {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 50%;
+    filter: blur(2px);
+}
+
+.nuvol::before,
+.nuvol::after {
+    content: '';
+    position: absolute;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 50%;
+}
+
+.nuvol-1 {
+    top: 15%; left: 10%;
+    width: 100px; height: 30px;
+    animation: mouNuvol1 60s linear infinite;
+}
+.nuvol-1::before { width: 50px; height: 50px; top: -20px; left: 15px; }
+.nuvol-1::after { width: 40px; height: 40px; top: -15px; right: 10px; }
+
+.nuvol-2 {
+    top: 25%; left: 45%;
+    width: 120px; height: 35px;
+    animation: mouNuvol2 80s linear infinite;
+}
+.nuvol-2::before { width: 60px; height: 60px; top: -25px; left: 20px; }
+.nuvol-2::after { width: 50px; height: 50px; top: -20px; right: 15px; }
+
+.nuvol-3 {
+    top: 8%; left: 60%;
+    width: 80px; height: 25px;
+    animation: mouNuvol1 70s linear infinite;
+}
+.nuvol-3::before { width: 40px; height: 40px; top: -16px; left: 10px; }
+
+@keyframes mouNuvol1 {
+    from { transform: translateX(-200px); }
+    to { transform: translateX(calc(100vw + 200px)); }
+}
+
+@keyframes mouNuvol2 {
+    from { transform: translateX(calc(100vw + 200px)); }
+    to { transform: translateX(-200px); }
+}
+
+/* ============ MAR ============ */
+
+.mar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 45%;
+    background: linear-gradient(to bottom,
+        #3a8fb7 0%,
+        #1e4d7b 50%,
+        #0a2540 100%);
+    overflow: hidden;
+}
+
+.ona {
+    position: absolute;
+    left: -10%;
+    width: 120%;
+    height: 30px;
+    background: radial-gradient(ellipse at center,
+        rgba(255, 255, 255, 0.3) 0%,
+        transparent 70%);
+    border-radius: 50%;
+}
+.ona-1 { top: 5%;  animation: mouOna 6s ease-in-out infinite; }
+.ona-2 { top: 20%; animation: mouOna 8s ease-in-out infinite reverse; opacity: 0.6; }
+.ona-3 { top: 40%; animation: mouOna 10s ease-in-out infinite; opacity: 0.4; }
+
+@keyframes mouOna {
+    0%, 100% { transform: translateX(0) translateY(0); }
+    50%      { transform: translateX(30px) translateY(5px); }
+}
+
+/* ============ VAIXELL PIRATA (CSS PUR) ============ */
+
+.vaixell {
+    position: absolute;
+    bottom: 32%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 260px;
+    height: 280px;
+    animation: flotaVaixell 4s ease-in-out infinite;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.4));
+}
+
+@keyframes flotaVaixell {
+    0%, 100% { transform: translateX(-50%) translateY(0) rotate(-1deg); }
+    50%      { transform: translateX(-50%) translateY(-8px) rotate(1deg); }
+}
+
+.casc {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 240px;
+    height: 85px;
+    background: linear-gradient(to bottom,
+        var(--fusta-clara) 0%,
+        var(--fusta-mitja) 50%,
+        var(--fusta-fosca) 100%);
+    clip-path: polygon(5% 0%, 95% 0%, 85% 100%, 15% 100%);
+    border-top: 4px solid var(--fusta-fosca);
+    box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.4);
+}
+
+.finestra {
+    position: absolute;
+    top: 30%;
+    width: 18px;
+    height: 18px;
+    background: radial-gradient(circle, #ffd700 20%, #8b6914 80%);
+    border: 2px solid var(--fusta-fosca);
+    border-radius: 50%;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+}
+.casc .finestra:nth-child(1) { left: 25%; }
+.casc .finestra:nth-child(2) { left: 47%; }
+.casc .finestra:nth-child(3) { left: 69%; }
+
+.llista-fusta {
+    position: absolute;
+    top: 60%;
+    left: 8%;
+    width: 84%;
+    height: 4px;
+    background: var(--fusta-fosca);
+}
+
+.pal-major {
+    position: absolute;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 180px;
+    background: linear-gradient(to right,
+        var(--fusta-fosca) 0%,
+        var(--fusta-mitja) 50%,
+        var(--fusta-fosca) 100%);
+    border-radius: 4px;
+    z-index: 1;
+}
+
+.vela {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(to bottom, #f5deb3 0%, #e6d3a3 50%, #d4c193 100%);
+    border: 2px solid var(--fusta-mitja);
+    border-radius: 4px;
+    box-shadow: inset 0 0 10px rgba(139, 90, 43, 0.3);
+    z-index: 2;
+}
+.vela-superior { bottom: 200px; width: 120px; height: 55px; }
+.vela-inferior { bottom: 110px; width: 160px; height: 80px; }
+
+.vela .ratlla {
+    position: absolute;
+    left: 5%;
+    width: 90%;
+    height: 2px;
+    background: var(--fusta-mitja);
+    opacity: 0.4;
+}
+.vela-superior .ratlla:nth-child(1) { top: 33%; }
+.vela-superior .ratlla:nth-child(2) { top: 66%; }
+.vela-inferior .ratlla:nth-child(1) { top: 25%; }
+.vela-inferior .ratlla:nth-child(2) { top: 50%; }
+.vela-inferior .ratlla:nth-child(3) { top: 75%; }
+
+.bandera {
+    position: absolute;
+    bottom: 255px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+}
+
+.pal-bandera {
+    position: absolute;
+    left: 0; top: 0;
+    width: 4px; height: 30px;
+    background: var(--fusta-fosca);
+}
+
+.drap-bandera {
+    position: absolute;
+    left: 4px; top: 0;
+    width: 45px; height: 28px;
+    background: var(--negre-bandera);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    animation: onegaBandera 2s ease-in-out infinite;
+    transform-origin: left center;
+    box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.calavera { filter: grayscale(1) brightness(2); }
+
+@keyframes onegaBandera {
+    0%, 100% { transform: skewX(0deg); }
+    50%      { transform: skewX(-8deg); }
+}
+
+/* ================================================================
+   DANYS AL VAIXELL (narrativa visual)
+   Les vides restants determinen l'estat del vaixell
+   ================================================================ */
+
+/* Esquerdes al casc (ocultes per defecte) */
+.esquerda {
+    position: absolute;
+    background: transparent;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.esquerda-1 {
+    top: 30%;
+    left: 20%;
+    width: 45%;
+    height: 3px;
+    transform: rotate(-18deg);
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.3),
+        0 2px 3px rgba(0, 0, 0, 0.6);
+    background: linear-gradient(to right,
+        transparent 0%,
+        rgba(0, 0, 0, 0.7) 20%,
+        rgba(0, 0, 0, 0.9) 50%,
+        rgba(0, 0, 0, 0.7) 80%,
+        transparent 100%);
+}
+
+.esquerda-2 {
+    top: 55%;
+    left: 45%;
+    width: 35%;
+    height: 3px;
+    transform: rotate(12deg);
+    background: linear-gradient(to right,
+        transparent 0%,
+        rgba(0, 0, 0, 0.8) 50%,
+        transparent 100%);
+}
+
+/* Fum / foc sobre el vaixell en estat crític */
+.fum {
+    position: absolute;
+    bottom: 180px;
+    left: 40%;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+        rgba(80, 80, 80, 0.7) 0%,
+        rgba(50, 50, 50, 0.4) 50%,
+        transparent 100%);
+    filter: blur(4px);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Esquitxos d'aigua que entra */
+.esquitxos {
+    position: absolute;
+    bottom: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 30px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.esquitxos::before,
+.esquitxos::after {
+    content: '💧';
+    position: absolute;
+    font-size: 16px;
+    top: 0;
+}
+
+.esquitxos::before {
+    left: 20%;
+    animation: esquitxa 1.5s ease-in-out infinite;
+}
+
+.esquitxos::after {
+    right: 20%;
+    animation: esquitxa 1.5s ease-in-out infinite 0.75s;
+}
+
+@keyframes esquitxa {
+    0%   { transform: translateY(0) scale(0.5); opacity: 0; }
+    30%  { transform: translateY(-20px) scale(1); opacity: 0.9; }
+    100% { transform: translateY(-35px) scale(0.3); opacity: 0; }
+}
+
+/* ================================================================
+   Danys CUMULATIUS: cada cop rebut afegeix una classe (.dany-1 → .dany-4).
+   Les classes s'acumulen, així que els efectes es SUMEN visualment.
+   Cop 1 → esquerda al casc
+   Cop 2 → bandera esquinçada
+   Cop 3 → vela superior trencada + sutge
+   Cop 4 → vela inferior destrossada + fum + aigua + inclinació
+   ================================================================ */
+
+/* === COP 1: primera esquerda al casc (visible però no catastròfica) === */
+.vaixell.dany-1 .esquerda-1 { opacity: 0.95; }
+
+.vaixell.dany-1 .casc {
+    box-shadow:
+        inset 0 -10px 20px rgba(0, 0, 0, 0.4),
+        inset -20px 0 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Una de les finestres es trenca al primer cop */
+.vaixell.dany-1 .casc .finestra:nth-child(1) {
+    background: radial-gradient(circle, #2a1a0a 20%, #0a0504 80%);
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.9);
+}
+
+/* === COP 2: bandera esquinçada + segona esquerda === */
+.vaixell.dany-2 .drap-bandera {
+    clip-path: polygon(0% 0%, 100% 0%, 85% 25%, 100% 45%, 75% 65%, 95% 85%, 60% 100%, 0% 100%);
+    opacity: 0.75;
+}
+
+.vaixell.dany-2 .esquerda-2 { opacity: 0.9; }
+
+.vaixell.dany-2 .casc .finestra:nth-child(3) {
+    background: radial-gradient(circle, #2a1a0a 20%, #0a0504 80%);
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.9);
+}
+
+/* === COP 3: vela superior trencada + sutge al casc === */
+.vaixell.dany-3 .vela-superior {
+    clip-path: polygon(0% 0%, 100% 0%, 100% 30%, 78% 45%, 88% 60%, 70% 75%, 100% 88%, 100% 100%, 0% 100%);
+    filter: brightness(0.82);
+}
+
+.vaixell.dany-3 .casc {
+    filter: brightness(0.88) sepia(0.2);
+}
+
+.vaixell.dany-3 .fum {
+    opacity: 0.6;
+    animation: fumeja 3s ease-in-out infinite;
+}
+
+/* === COP 4: VAIXELL AL LÍMIT — vela inferior destrossada, fum, aigua, inclinació === */
+.vaixell.dany-4 .vela-inferior {
+    clip-path: polygon(
+        0% 0%, 100% 0%, 100% 30%,
+        75% 42%, 88% 55%, 65% 65%, 92% 80%, 70% 92%, 100% 100%,
+        0% 100%);
+    filter: brightness(0.75);
+}
+
+.vaixell.dany-4 .esquitxos { opacity: 1; }
+
+.vaixell.dany-4 .fum {
+    opacity: 0.95;
+    transform: scale(1.3);
+}
+
+.vaixell.dany-4 {
+    animation: flotaVaixellDanyat 2.5s ease-in-out infinite;
+    filter: brightness(0.92);
+}
+
+@keyframes flotaVaixellDanyat {
+    0%, 100% { transform: translateX(-50%) translateY(6px) rotate(-8deg); }
+    50%      { transform: translateX(-50%) translateY(-2px) rotate(-5deg); }
+}
+
+@keyframes fumeja {
+    0%   { transform: translateY(0) scale(1); opacity: 0.8; }
+    50%  { transform: translateY(-30px) scale(1.5); opacity: 0.4; }
+    100% { transform: translateY(-60px) scale(2); opacity: 0; }
+}
+
+/* === Animació d'enfonsament === */
+.vaixell.enfonsant-se {
+    animation: enfonsa 2.5s ease-in forwards !important;
+}
+
+@keyframes enfonsa {
+    0% {
+        transform: translateX(-50%) translateY(0) rotate(-6deg);
+    }
+    40% {
+        transform: translateX(-50%) translateY(30px) rotate(-20deg);
+    }
+    100% {
+        transform: translateX(-50%) translateY(220px) rotate(-35deg);
+        opacity: 0.15;
+        filter: brightness(0.4) blur(2px);
+    }
+}
+
+/* === Flash vermell de dany === */
+.flash-dany {
+    position: fixed;
+    inset: 0;
+    background: rgba(200, 30, 30, 0);
+    pointer-events: none;
+    z-index: 50;
+}
+
+.flash-dany.actiu {
+    animation: flashFade 0.55s ease-out;
+}
+
+@keyframes flashFade {
+    0%   { background: rgba(200, 30, 30, 0.0); }
+    20%  { background: rgba(200, 30, 30, 0.45); }
+    100% { background: rgba(200, 30, 30, 0.0); }
+}
+
+/* === Indicador flotant "-1 casc" === */
+.indicador-dany {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 42px;
+    font-weight: bold;
+    color: #ff5050;
+    text-shadow:
+        2px 2px 0 #3d0000,
+        3px 3px 6px rgba(0, 0, 0, 0.9),
+        0 0 20px rgba(255, 50, 50, 0.8);
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0;
+    letter-spacing: 2px;
+}
+
+.indicador-dany.actiu {
+    animation: surtIndicador 1.2s ease-out forwards;
+}
+
+@keyframes surtIndicador {
+    0%   { opacity: 0; transform: translate(-50%, -30%) scale(0.5); }
+    20%  { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+    60%  { opacity: 1; transform: translate(-50%, -60%) scale(1);   }
+    100% { opacity: 0; transform: translate(-50%, -90%) scale(0.9); }
+}
+
+/* === Aigua que puja al fons quan el vaixell s'enfonsa === */
+.aigua-pujant {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    background: linear-gradient(to top,
+        rgba(10, 37, 64, 0.9) 0%,
+        rgba(30, 77, 123, 0.7) 50%,
+        rgba(58, 143, 183, 0.3) 100%);
+    transition: height 2.5s ease-in;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.aigua-pujant.activa { height: 55%; }
+
+/* ================================================================
+   SISTEMA DE PANTALLES
+   ================================================================ */
+
+.pantalla {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.pantalla.activa {
+    display: flex;
+    animation: entraPantalla 0.4s ease;
+}
+
+@keyframes entraPantalla {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ================================================================
+   PANTALLA — MENÚ PRINCIPAL
+   ================================================================ */
+
+#pantallaMenu {
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(ellipse at center,
+        rgba(10, 37, 64, 0.3) 0%,
+        rgba(10, 37, 64, 0.7) 100%);
+}
+
+.menu-contingut {
+    text-align: center;
+    padding: 20px 40px;
+    background: linear-gradient(to bottom,
+        rgba(61, 40, 23, 0.85) 0%,
+        rgba(107, 68, 35, 0.75) 100%);
+    border: 4px solid var(--or-vell);
+    border-radius: 16px;
+    box-shadow:
+        inset 0 0 30px rgba(0, 0, 0, 0.5),
+        0 10px 40px rgba(0, 0, 0, 0.7),
+        0 0 60px rgba(255, 215, 0, 0.25);
+    max-width: 560px;
+    backdrop-filter: blur(6px);
+}
+
+.logo-gran {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.compass-rosa {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    border: 4px solid var(--or-brillant);
+    border-radius: 50%;
+    background: radial-gradient(circle at center,
+        var(--pergami) 0%,
+        var(--pergami-fosc) 60%,
+        var(--fusta-mitja) 100%);
+    box-shadow:
+        inset 0 0 20px rgba(139, 90, 43, 0.5),
+        0 0 30px rgba(255, 215, 0, 0.5);
+    animation: giraCompass 20s linear infinite;
+}
+
+@keyframes giraCompass {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.punta {
+    position: absolute;
+    font-weight: bold;
+    color: var(--vermell-sang);
+    font-size: 14px;
+}
+.punta.nord { top: 6px;    left: 50%; transform: translateX(-50%); }
+.punta.sud  { bottom: 6px; left: 50%; transform: translateX(-50%); }
+.punta.est  { right: 8px;  top: 50%;  transform: translateY(-50%); }
+.punta.oest { left: 8px;   top: 50%;  transform: translateY(-50%); }
+
+.centre-compass {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 36px;
+    animation: giraCompassInvers 20s linear infinite;
+}
+
+@keyframes giraCompassInvers {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(-360deg); }
+}
+
+.titol-gran {
+    font-size: 44px;
+    color: var(--or-brillant);
+    letter-spacing: 3px;
+    text-shadow:
+        3px 3px 0 var(--fusta-fosca),
+        4px 4px 8px rgba(0, 0, 0, 0.9),
+        0 0 25px rgba(255, 215, 0, 0.6);
+    margin-bottom: 6px;
+}
+
+.subtitol {
+    font-size: 15px;
+    color: var(--pergami);
+    font-style: italic;
+    margin-bottom: 28px;
+    letter-spacing: 1px;
+}
+
+.botons-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.boto-menu {
+    width: 280px;
+    padding: 16px 20px;
+    font-family: 'Georgia', serif;
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--pergami);
+    border: 3px solid var(--or-vell);
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    letter-spacing: 2px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9);
+    transition: all 0.2s ease;
+    box-shadow:
+        inset 0 2px 0 rgba(255, 215, 0, 0.3),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.4),
+        0 5px 10px rgba(0, 0, 0, 0.6);
+}
+
+.boto-principal {
+    background: linear-gradient(to bottom,
+        #d4a017 0%,
+        var(--or-vell) 50%,
+        #8b6914 100%);
+    color: var(--fusta-fosca);
+    text-shadow: 1px 1px 2px rgba(255, 215, 0, 0.6);
+    border-color: var(--or-brillant);
+    animation: brilaBoto 2.5s ease-in-out infinite;
+}
+
+@keyframes brilaBoto {
+    0%, 100% { box-shadow:
+        inset 0 2px 0 rgba(255, 215, 0, 0.3),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.4),
+        0 5px 10px rgba(0, 0, 0, 0.6),
+        0 0 20px rgba(255, 215, 0, 0.4); }
+    50% { box-shadow:
+        inset 0 2px 0 rgba(255, 215, 0, 0.3),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.4),
+        0 5px 10px rgba(0, 0, 0, 0.6),
+        0 0 35px rgba(255, 215, 0, 0.8); }
+}
+
+.boto-secundari {
+    background: linear-gradient(to bottom,
+        var(--fusta-clara) 0%,
+        var(--fusta-mitja) 50%,
+        var(--fusta-fosca) 100%);
+}
+
+.boto-menu:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.1);
+}
+
+.boto-menu:active {
+    transform: translateY(1px);
+}
+
+.icona-boto { font-size: 24px; }
+
+.peu-menu {
+    font-size: 13px;
+    color: var(--or-brillant);
+    font-style: italic;
+    letter-spacing: 1px;
+    opacity: 0.85;
+}
+
+/* ================================================================
+   CAPÇALERA COMUNA (Selector, Tutorial)
+   ================================================================ */
+
+.capcalera-pantalla {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 14px 25px;
+    background: linear-gradient(to bottom,
+        rgba(61, 40, 23, 0.95) 0%,
+        rgba(107, 68, 35, 0.85) 100%);
+    border-bottom: 4px solid var(--fusta-or);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.titol-pantalla {
+    font-size: 24px;
+    color: var(--or-brillant);
+    letter-spacing: 2px;
+    text-shadow:
+        2px 2px 0 var(--fusta-fosca),
+        0 0 15px rgba(255, 215, 0, 0.4);
+    text-align: center;
+    flex: 1;
+}
+
+.boto-tornar {
+    padding: 8px 16px;
+    font-family: 'Georgia', serif;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--pergami);
+    background: linear-gradient(to bottom, var(--fusta-clara), var(--fusta-fosca));
+    border: 2px solid var(--or-vell);
+    border-radius: 6px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+    transition: all 0.15s ease;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 215, 0, 0.25),
+        0 2px 4px rgba(0, 0, 0, 0.5);
+    white-space: nowrap;
+}
+
+.boto-tornar:hover {
+    filter: brightness(1.2);
+    transform: translateY(-1px);
+}
+
+.boto-tornar.petit {
+    font-size: 12px;
+    padding: 6px 12px;
+}
+
+.spacer { width: 80px; }
+
+.progres-tutorial {
+    min-width: 80px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--or-brillant);
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--or-vell);
+    border-radius: 4px;
+    text-align: center;
+}
+
+/* ================================================================
+   PANTALLA — SELECTOR DE NIVELLS
+   ================================================================ */
+
+.pergami-selector {
+    flex: 1;
+    padding: 20px 30px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.intro-selector {
+    color: var(--pergami);
+    font-size: 16px;
+    font-style: italic;
+    text-align: center;
+    margin-bottom: 20px;
+    max-width: 700px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+    background: rgba(61, 40, 23, 0.7);
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--or-vell);
+}
+
+.graella-nivells {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    width: 100%;
+    max-width: 1100px;
+}
+
+.carta-nivell {
+    position: relative;
+    background: linear-gradient(to bottom,
+        var(--pergami) 0%,
+        var(--pergami-fosc) 100%);
+    border: 4px solid var(--fusta-fosca);
+    border-radius: 12px;
+    padding: 16px 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow:
+        inset 0 0 15px rgba(139, 90, 43, 0.4),
+        0 6px 14px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+}
+
+.carta-nivell::before {
+    content: '';
+    position: absolute;
+    top: -2px; left: -2px; right: -2px; bottom: -2px;
+    background: repeating-linear-gradient(
+        45deg,
+        transparent 0px, transparent 8px,
+        rgba(139, 90, 43, 0.1) 8px, rgba(139, 90, 43, 0.1) 10px
+    );
+    pointer-events: none;
+    border-radius: 12px;
+}
+
+.carta-nivell.bloquejada {
+    cursor: not-allowed;
+    filter: grayscale(0.85) brightness(0.6);
+}
+
+.carta-nivell:not(.bloquejada):hover {
+    transform: translateY(-5px) rotate(-1deg);
+    box-shadow:
+        inset 0 0 15px rgba(139, 90, 43, 0.4),
+        0 12px 24px rgba(0, 0, 0, 0.7),
+        0 0 25px rgba(255, 215, 0, 0.5);
+    border-color: var(--or-brillant);
+}
+
+.carta-nivell.recent:not(.bloquejada) {
+    border-color: var(--or-brillant);
+    animation: recentPulsa 2s ease-in-out infinite;
+}
+
+@keyframes recentPulsa {
+    0%, 100% { box-shadow:
+        inset 0 0 15px rgba(139, 90, 43, 0.4),
+        0 6px 14px rgba(0, 0, 0, 0.6),
+        0 0 15px rgba(255, 215, 0, 0.4); }
+    50% { box-shadow:
+        inset 0 0 15px rgba(139, 90, 43, 0.4),
+        0 6px 14px rgba(0, 0, 0, 0.6),
+        0 0 30px rgba(255, 215, 0, 0.8); }
+}
+
+.numero-nivell {
+    position: absolute;
+    top: 8px; left: 10px;
+    width: 34px;
+    height: 34px;
+    background: var(--fusta-fosca);
+    color: var(--or-brillant);
+    border: 2px solid var(--or-vell);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 16px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    z-index: 2;
+}
+
+.estat-nivell {
+    position: absolute;
+    top: 10px; right: 12px;
+    font-size: 28px;
+    z-index: 2;
+}
+
+.emoji-tresor {
+    font-size: 52px;
+    margin: 16px 0 8px;
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.4));
+    position: relative;
+    z-index: 1;
+}
+
+.nom-tresor {
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--vermell-sang);
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+    text-shadow: 1px 1px 1px rgba(255, 215, 0, 0.4);
+    position: relative;
+    z-index: 1;
+    line-height: 1.15;
+}
+
+.nom-travesia {
+    font-size: 12px;
+    color: var(--fusta-fosca);
+    font-style: italic;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+}
+
+.info-nivell {
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 0;
+    border-top: 1px dashed var(--fusta-mitja);
+    font-size: 12px;
+    color: var(--fusta-fosca);
+    font-weight: bold;
+    position: relative;
+    z-index: 1;
+}
+
+.info-nivell span { letter-spacing: 0.5px; }
+
+.descripcio-prova {
+    font-size: 11px;
+    color: var(--fusta-mitja);
+    font-style: italic;
+    margin-top: 6px;
+    line-height: 1.3;
+    position: relative;
+    z-index: 1;
+}
+
+/* ================================================================
+   PANTALLA — TUTORIAL
+   ================================================================ */
+
+.zona-tutorial {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 25px 20px;
+    overflow-y: auto;
+    gap: 20px;
+}
+
+.tutorial-npc {
+    display: flex;
+    gap: 15px;
+    align-items: flex-end;
+    max-width: 720px;
+    width: 100%;
+}
+
+.tutorial-retrat {
+    width: 110px; height: 110px;
+    font-size: 64px;
+    flex-shrink: 0;
+}
+
+.tutorial-dialeg {
+    flex: 1;
+    min-height: 110px;
+}
+
+.tutorial-dialeg .text-dialeg {
+    font-size: 16px;
+    min-height: 60px;
+}
+
+.demo-tutorial {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    background: rgba(61, 40, 23, 0.6);
+    padding: 20px 30px;
+    border: 3px solid var(--or-vell);
+    border-radius: 14px;
+    box-shadow:
+        inset 0 0 20px rgba(0, 0, 0, 0.4),
+        0 6px 14px rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+}
+
+.navegacio-tutorial {
+    display: flex;
+    gap: 14px;
+    margin-top: 8px;
+}
+
+.boto-nav {
+    padding: 10px 20px;
+    font-family: 'Georgia', serif;
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--pergami);
+    background: linear-gradient(to bottom, var(--fusta-clara), var(--fusta-fosca));
+    border: 2px solid var(--or-vell);
+    border-radius: 8px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 215, 0, 0.25),
+        0 3px 6px rgba(0, 0, 0, 0.5);
+    transition: all 0.15s ease;
+}
+
+.boto-nav:hover:not(:disabled) {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+}
+
+.boto-nav:active:not(:disabled) { transform: translateY(1px); }
+
+.boto-nav:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.boto-nav-principal {
+    background: linear-gradient(to bottom,
+        #d4a017 0%,
+        var(--or-vell) 50%,
+        #8b6914 100%);
+    color: var(--fusta-fosca);
+    text-shadow: 1px 1px 2px rgba(255, 215, 0, 0.5);
+}
+
+/* ================================================================
+   PANTALLA — JOC (HUD + ZONES)
+   ================================================================ */
+
+.hud {
+    position: relative;
+    z-index: 2;
+    padding: 12px 20px;
+    background: linear-gradient(to bottom,
+        rgba(61, 40, 23, 0.95) 0%,
+        rgba(107, 68, 35, 0.85) 100%);
+    border-bottom: 4px solid var(--fusta-or);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.hud-superior {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.titol {
+    font-size: 26px;
+    color: var(--or-brillant);
+    text-align: center;
+    text-shadow:
+        2px 2px 0 var(--fusta-fosca),
+        3px 3px 6px rgba(0, 0, 0, 0.8),
+        0 0 20px rgba(255, 215, 0, 0.5);
+    letter-spacing: 2px;
+    font-weight: bold;
+    flex: 1;
+}
+
+.marcadors {
+    display: flex;
+    justify-content: space-around;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.marcador {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 6px 14px;
+    background: linear-gradient(to bottom, var(--fusta-mitja), var(--fusta-fosca));
+    border: 2px solid var(--or-vell);
+    border-radius: 6px;
+    box-shadow:
+        inset 0 1px 3px rgba(255, 215, 0, 0.2),
+        0 2px 4px rgba(0, 0, 0, 0.5);
+    min-width: 110px;
+}
+
+.etiqueta {
+    font-size: 10px;
+    color: var(--or-brillant);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+}
+
+.valor {
+    font-size: 18px;
+    color: var(--pergami);
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.valor-tresor {
+    font-size: 12px;
+    color: var(--or-brillant);
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.2;
+    max-width: 140px;
+}
+
+.nom-nivell {
+    font-size: 10px;
+    color: var(--or-brillant);
+    font-style: italic;
+    margin-top: 1px;
+}
+
+.vides { font-size: 16px; letter-spacing: 2px; }
+
+/* ================================================================
+   Taulons del casc (substitueixen els cors com a indicador de vides).
+   Cada tauló és una peça de fusta amb dos claus. Trencat = grisenc i tort.
+   ================================================================ */
+
+.casc-tascons {
+    display: inline-flex;
+    gap: 3px;
+    align-items: center;
+    justify-content: center;
+    min-height: 26px;
+}
+
+.tasco {
+    display: inline-block;
+    position: relative;
+    width: 16px;
+    height: 22px;
+    background: linear-gradient(to bottom,
+        #a87540 0%,
+        #8b5a2b 40%,
+        #6b4423 80%,
+        #5a3615 100%);
+    border: 1px solid #2d1a0a;
+    border-radius: 2px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 215, 0, 0.35),
+        inset -2px 0 3px rgba(0, 0, 0, 0.4),
+        0 1px 2px rgba(0, 0, 0, 0.6);
+    transition: all 0.3s ease;
+}
+
+/* Vetes de fusta amb un gradient diagonal subtil */
+.tasco::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 3px;
+    background: radial-gradient(circle, #3a2410 30%, #1a0f05 70%);
+    border-radius: 50%;
+    box-shadow: 0 0 1px rgba(0, 0, 0, 0.8);
+}
+
+.tasco::after {
+    content: '';
+    position: absolute;
+    bottom: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 3px;
+    background: radial-gradient(circle, #3a2410 30%, #1a0f05 70%);
+    border-radius: 50%;
+    box-shadow: 0 0 1px rgba(0, 0, 0, 0.8);
+}
+
+.tasco.trencat {
+    background: linear-gradient(to bottom,
+        #4a4038 0%,
+        #2e2620 50%,
+        #1a1510 100%);
+    transform: rotate(-12deg) translateY(2px);
+    opacity: 0.55;
+    filter: grayscale(0.8);
+    box-shadow:
+        inset 0 0 0 1px rgba(0, 0, 0, 0.3),
+        0 1px 2px rgba(0, 0, 0, 0.4);
+    animation: tascoTrencat 0.5s ease;
+}
+
+.tasco.trencat::before,
+.tasco.trencat::after {
+    background: radial-gradient(circle, #1a1510 30%, #000 70%);
+}
+
+/* Una esquerda sobre el tauló trencat */
+.tasco.trencat::before {
+    box-shadow:
+        0 0 1px rgba(0, 0, 0, 0.8),
+        0 6px 0 -1px rgba(0, 0, 0, 0.8),
+        0 10px 0 -2px rgba(0, 0, 0, 0.6);
+}
+
+@keyframes tascoTrencat {
+    0%   { transform: rotate(0deg) translateY(0); opacity: 1; }
+    50%  { transform: rotate(-20deg) translateY(-3px); opacity: 0.7; }
+    100% { transform: rotate(-12deg) translateY(2px); opacity: 0.55; }
+}
+
+/* ============ ZONA NPC ============ */
+
+.zona-npc {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    z-index: 3;
+    max-width: 45%;
+}
+
+.retrat {
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle at 30% 30%,
+        var(--fusta-clara) 0%,
+        var(--fusta-mitja) 70%,
+        var(--fusta-fosca) 100%);
+    border: 4px solid var(--or-vell);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    box-shadow:
+        inset 0 0 15px rgba(0, 0, 0, 0.5),
+        0 4px 10px rgba(0, 0, 0, 0.6);
+    flex-shrink: 0;
+}
+
+.quadre-dialeg {
+    position: relative;
+    background: linear-gradient(to bottom, var(--pergami) 0%, #e8d4a0 100%);
+    border: 4px solid var(--fusta-fosca);
+    border-radius: 10px;
+    padding: 12px 16px;
+    min-height: 90px;
+    box-shadow:
+        inset 0 0 15px rgba(139, 90, 43, 0.3),
+        0 4px 10px rgba(0, 0, 0, 0.6);
+    max-width: 420px;
+}
+
+.quadre-dialeg::before {
+    content: '';
+    position: absolute;
+    left: -15px;
+    bottom: 25px;
+    width: 0; height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-right: 15px solid var(--fusta-fosca);
+}
+
+.nom-npc {
+    font-size: 13px;
+    color: var(--vermell-sang);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+    border-bottom: 1px dashed var(--fusta-mitja);
+    padding-bottom: 3px;
+}
+
+.text-dialeg {
+    font-size: 15px;
+    color: var(--fusta-fosca);
+    line-height: 1.4;
+    font-style: italic;
+    min-height: 45px;
+}
+
+/* ============ ZONA CENTRAL (ESCOLTAR) ============ */
+
+.zona-central {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.boto-escoltar {
+    padding: 14px 30px;
+    font-family: 'Georgia', serif;
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--pergami);
+    background: linear-gradient(to bottom,
+        var(--fusta-clara) 0%,
+        var(--fusta-mitja) 50%,
+        var(--fusta-fosca) 100%);
+    border: 3px solid var(--or-vell);
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow:
+        inset 0 2px 0 rgba(255, 215, 0, 0.3),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.4),
+        0 4px 8px rgba(0, 0, 0, 0.6);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: 1px;
+}
+
+.boto-escoltar:hover:not(:disabled) {
+    transform: translateY(-2px);
+    background: linear-gradient(to bottom, #a06a3a 0%, var(--fusta-clara) 50%, var(--fusta-mitja) 100%);
+}
+
+.boto-escoltar:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.5),
+        0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.boto-escoltar:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.icona-vent {
+    font-size: 22px;
+    animation: rotaIcon 3s linear infinite;
+    display: inline-block;
+}
+
+@keyframes rotaIcon {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-10deg); }
+    75% { transform: rotate(10deg); }
+}
+
+.indicador-so {
+    display: flex;
+    gap: 12px;
+    padding: 6px 12px;
+    background: rgba(61, 40, 23, 0.8);
+    border: 1px solid var(--or-vell);
+    border-radius: 20px;
+    min-height: 28px;
+    align-items: center;
+}
+
+.bombeta {
+    font-size: 18px;
+    color: #444;
+    transition: all 0.2s ease;
+}
+
+.bombeta.actiu {
+    color: var(--or-brillant);
+    text-shadow: 0 0 15px var(--or-brillant), 0 0 30px rgba(255, 215, 0, 0.6);
+    transform: scale(1.3);
+}
+
+/* ============ ZONA D'ACCIÓ ============ */
+
+.zona-accio {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    z-index: 3;
+    background: linear-gradient(to bottom,
+        rgba(61, 40, 23, 0.9),
+        rgba(107, 68, 35, 0.85));
+    border: 3px solid var(--or-vell);
+    border-radius: 12px;
+    padding: 12px 16px;
+    box-shadow:
+        inset 0 0 20px rgba(0, 0, 0, 0.5),
+        0 6px 14px rgba(0, 0, 0, 0.7);
+}
+
+.titol-accio {
+    text-align: center;
+    color: var(--or-brillant);
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+    font-style: italic;
+}
+
+.botons-accio {
+    display: flex;
+    gap: 10px;
+}
+
+.boto-accio {
+    width: 90px;
+    height: 90px;
+    border-radius: 10px;
+    border: 3px solid var(--or-vell);
+    background: linear-gradient(to bottom,
+        var(--fusta-clara) 0%,
+        var(--fusta-mitja) 50%,
+        var(--fusta-fosca) 100%);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: var(--pergami);
+    font-family: 'Georgia', serif;
+    font-weight: bold;
+    box-shadow:
+        inset 0 2px 0 rgba(255, 215, 0, 0.25),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.4),
+        0 4px 6px rgba(0, 0, 0, 0.6);
+    transition: all 0.15s ease;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.boto-accio:hover:not(:disabled) {
+    transform: translateY(-3px);
+    background: linear-gradient(to bottom, #a06a3a 0%, var(--fusta-clara) 50%, var(--fusta-mitja) 100%);
+}
+
+.boto-accio:active:not(:disabled) { transform: translateY(1px); }
+
+.boto-accio:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    filter: grayscale(0.5);
+}
+
+.fletxa {
+    font-size: 32px;
+    color: var(--or-brillant);
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5), 1px 1px 2px rgba(0, 0, 0, 0.8);
+    line-height: 1;
+}
+
+.etiqueta-boto { font-size: 12px; letter-spacing: 1.5px; }
+
+.boto-accio.pista {
+    animation: pistaBoto 1.5s ease-in-out infinite;
+    border-color: var(--or-brillant);
+}
+
+@keyframes pistaBoto {
+    0%, 100% { box-shadow:
+        inset 0 2px 0 rgba(255, 215, 0, 0.25),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.4),
+        0 4px 6px rgba(0, 0, 0, 0.6),
+        0 0 10px rgba(255, 215, 0, 0.5); }
+    50% { box-shadow:
+        inset 0 2px 0 rgba(255, 215, 0, 0.25),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.4),
+        0 4px 6px rgba(0, 0, 0, 0.6),
+        0 0 25px rgba(255, 215, 0, 0.9); }
+}
+
+.boto-accio.resposta-correcta {
+    animation: encertat 0.6s ease;
+    background: linear-gradient(to bottom, #5cb85c 0%, #3a8a3a 100%);
+}
+
+.boto-accio.resposta-incorrecta {
+    animation: fallat 0.6s ease;
+    background: linear-gradient(to bottom, #c94040 0%, #8b1a1a 100%);
+}
+
+@keyframes encertat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); box-shadow: 0 0 30px var(--or-brillant); }
+}
+
+@keyframes fallat {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+}
+
+/* ============ MODAL ============ */
+
+.modal-ocult {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+}
+
+.modal-ocult.visible {
+    display: flex;
+    animation: apareix 0.4s ease;
+}
+
+@keyframes apareix {
+    from { opacity: 0; transform: scale(0.8); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+.contingut-modal {
+    background: linear-gradient(to bottom, var(--pergami) 0%, #e8d4a0 100%);
+    border: 6px solid var(--fusta-fosca);
+    border-radius: 14px;
+    padding: 30px 40px;
+    text-align: center;
+    max-width: 500px;
+    box-shadow:
+        inset 0 0 30px rgba(139, 90, 43, 0.4),
+        0 0 40px rgba(255, 215, 0, 0.3),
+        0 10px 30px rgba(0, 0, 0, 0.8);
+}
+
+.contingut-modal h2 {
+    color: var(--vermell-sang);
+    font-size: 28px;
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    letter-spacing: 1px;
+}
+
+.contingut-modal p {
+    color: var(--fusta-fosca);
+    font-size: 17px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+    font-style: italic;
+}
+
+.botons-modal {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.boto-modal {
+    padding: 12px 24px;
+    font-family: 'Georgia', serif;
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--pergami);
+    background: linear-gradient(to bottom,
+        var(--fusta-clara) 0%,
+        var(--fusta-mitja) 50%,
+        var(--fusta-fosca) 100%);
+    border: 3px solid var(--or-vell);
+    border-radius: 8px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    box-shadow:
+        inset 0 2px 0 rgba(255, 215, 0, 0.3),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.4),
+        0 4px 8px rgba(0, 0, 0, 0.6);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+    transition: all 0.15s ease;
+}
+
+.boto-modal:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+}
+
+.boto-modal:active { transform: translateY(1px); }
+
+.boto-modal.secundari {
+    background: linear-gradient(to bottom, #6b6b6b 0%, #3d3d3d 100%);
+    border-color: #888;
+}
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+
+@media (max-width: 900px) {
+    .titol { font-size: 20px; }
+    .titol-gran { font-size: 32px; }
+    .marcadors { gap: 6px; }
+    .marcador { min-width: 80px; padding: 4px 10px; }
+    .valor { font-size: 14px; }
+    .boto-accio { width: 75px; height: 75px; }
+    .fletxa { font-size: 26px; }
+    .etiqueta-boto { font-size: 10px; }
+    .retrat { width: 80px; height: 80px; font-size: 48px; }
+    .quadre-dialeg { max-width: 260px; padding: 10px; }
+    .text-dialeg { font-size: 13px; }
+    .vaixell { width: 200px; height: 220px; }
+    .menu-contingut { padding: 20px; }
+    .boto-menu { width: 240px; font-size: 17px; padding: 13px; }
+}
+
+@media (max-height: 650px) {
+    .vaixell { transform: translateX(-50%) scale(0.7); }
+    .hud { padding: 8px 15px; }
+    .titol { font-size: 18px; }
+    .logo-gran { margin-bottom: 8px; }
+    .compass-rosa { width: 90px; height: 90px; }
+    .centre-compass { font-size: 28px; }
+    .titol-gran { font-size: 30px; }
+    .subtitol { margin-bottom: 16px; }
+    .boto-menu { padding: 11px 18px; font-size: 16px; }
+    .botons-menu { gap: 10px; }
+}
+
+
+/* ============================================================
+   ✦ OVERRIDE POP · adaptado para Nora ✦
+   Estela pirata GRANDE en los retratos + paleta pop pastel
+   ============================================================ */
+
+body {
+  font-family: 'Quicksand', 'Comic Sans MS', system-ui, sans-serif !important;
+}
+
+/* Botón volver al hub */
+.btn-volver-hub {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 1000;
+  background: var(--col-papel);
+  color: var(--col-rosa);
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.9em;
+  border: 3px solid var(--col-rosa);
+  box-shadow: 0 4px 0 #d480a8;
+}
+
+/* NPC en intro: bocadillo del menú principal */
+.zona-npc-intro {
+  width: 100%;
+  max-width: 800px;
+  margin: 16px auto 24px;
+  position: relative;
+  z-index: 5;
+}
+
+/* Retratos del NPC en juego y tutorial — Estela pirata GRANDE */
+#retratJoc, #tutorialRetrat {
+  width: 220px !important;
+  height: 280px !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  font-size: 0 !important;
+  display: flex !important;
+  align-items: flex-end;
+  justify-content: center;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
+  flex-shrink: 0;
+}
+#retratJoc .estela-img,
+#tutorialRetrat .estela-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Modal final (solo aparece al terminar nivel 2) */
+.modal-ocult { display: none; }
+.modal-ocult.visible { display: flex; }
+#modalFinal .contingut-modal {
+  background: linear-gradient(170deg, #fffbe9, #ffe6f3) !important;
+  border: 4px solid var(--col-oro) !important;
+  color: var(--col-noche) !important;
+}
+#modalFinal h2 {
+  font-family: 'Pacifico', cursive !important;
+  color: var(--col-rosa) !important;
+}
+
+@media (max-width: 720px) {
+  #retratJoc, #tutorialRetrat {
+    width: 140px !important;
+    height: 180px !important;
+  }
+}
+@media (max-width: 480px) {
+  #retratJoc, #tutorialRetrat {
+    width: 110px !important;
+    height: 140px !important;
+  }
+}
+
+
+/* ============================================================
+   ✦ Estela mini en el compass (sustituye al emoji 🧭) ✦
+   ============================================================ */
+.centre-compass {
+    width: 80px !important;
+    height: 80px !important;
+    font-size: 0 !important;
+    animation: none !important;       /* desactiva el giro inverso */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ffeef7, #f3e6ff);
+    border: 3px solid #ff6bb5;
+    box-shadow: 0 0 14px rgba(255, 107, 181, 0.5);
+}
+.centre-compass .estela-img {
+    width: 130%;
+    height: 130%;
+    object-fit: contain;
+    object-position: center top;
+    transform: translateY(8px);       /* enseña la cara, no los pies */
+}
+
+/* La rosa del compass también sin giro (con imagen mejor estática) */
+.compass-rosa {
+    animation: none !important;
+}
+
+@media (max-width: 600px) {
+    .centre-compass { width: 60px !important; height: 60px !important; }
+}

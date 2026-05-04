@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>El Cómic Secreto · Cumple de Nora</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../comun.css" />
+  <link rel="stylesheet" href="comic.css" />
+</head>
+<body>
+
+  <a class="btn-volver-hub" href="../index.html" title="Volver al hub">⟵ Volver</a>
+
+  <main class="comic">
+
+    <!-- Pantalla 1: Intro con Estela -->
+    <section id="pantalla-intro" class="comic-pantalla activa">
+      <div class="comic-cabecera">
+        <h1 class="comic-titulo">📖 El Cómic Secreto</h1>
+      </div>
+      <div class="comic-npc" id="comic-npc"></div>
+      <div class="comic-cta">
+        <button class="btn-pop" id="btn-leer-comic">📖 ¡Empezar a leer!</button>
+      </div>
+    </section>
+
+    <!-- Pantalla 2: Visor del PDF -->
+    <section id="pantalla-pdf" class="comic-pantalla">
+      <div class="comic-pdf-cabecera">
+        <button class="btn-pop outline" id="btn-volver-intro">⟵ Atrás</button>
+        <h2 class="comic-pdf-titulo">Lee con atención, Nora 💖</h2>
+        <button class="btn-pop" id="btn-ir-preguntas">¡Ya leí! ▶</button>
+      </div>
+      <div class="comic-pdf-visor">
+        <iframe id="comic-iframe" src="" title="Cómic"></iframe>
+        <div class="comic-pdf-fallback" id="comic-fallback">
+          <h3>📚 Aquí irá el cómic</h3>
+          <p>Coloca el archivo <code>comic.pdf</code> dentro de la carpeta <strong>Comic/</strong> y se abrirá automáticamente.</p>
+          <p><a href="comic.pdf" target="_blank" rel="noopener">Probar a abrir comic.pdf en una pestaña nueva</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pantalla 3: Cuestionario -->
+    <section id="pantalla-quiz" class="comic-pantalla">
+      <div class="comic-quiz-cabecera">
+        <h2 class="comic-quiz-titulo">🎯 Preguntas para Nora</h2>
+        <div class="comic-quiz-progreso">
+          Pregunta <span id="quiz-num">1</span> / <span id="quiz-total">5</span>
+        </div>
+      </div>
+
+      <div class="comic-quiz-card">
+        <p class="comic-pregunta" id="quiz-pregunta">Cargando...</p>
+        <div class="comic-opciones" id="quiz-opciones"></div>
+        <div class="comic-quiz-feedback" id="quiz-feedback"></div>
+      </div>
+
+      <div class="comic-vidas">
+        <span class="comic-vidas-label">Tus oportunidades:</span>
+        <span class="comic-vidas-corazones" id="quiz-vidas"></span>
+      </div>
+    </section>
+
+    <!-- Pantalla 4: Resultado bueno -->
+    <section id="pantalla-bien" class="comic-pantalla">
+      <div class="comic-resultado bien">
+        <div class="comic-resultado-icono">🌟🎉🌟</div>
+        <h2>¡Lo conseguiste, Nora!</h2>
+        <p>Has respondido todo súper bien. ¡Eres una crack lectora!</p>
+        <p class="comic-resultado-rang">~ Reto 4 conseguido ~</p>
+        <a class="btn-pop dorado" href="../index.html">🏠 Volver al hub</a>
+      </div>
+    </section>
+
+    <!-- Pantalla 5: Resultado mal (sin vidas) -->
+    <section id="pantalla-mal" class="comic-pantalla">
+      <div class="comic-resultado mal">
+        <div class="comic-resultado-icono">💔</div>
+        <h2>¡Vaya, Nora!</h2>
+        <p>Te has quedado sin oportunidades. Vuelve a leer el cómic con calma y prueba otra vez.</p>
+        <div class="comic-resultado-botones">
+          <button class="btn-pop outline" id="btn-releer">📖 Volver a leer</button>
+          <button class="btn-pop" id="btn-reintentar">↺ Repetir preguntas</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="../comun.js"></script>
+  <script src="comic.js"></script>
+</body>
+</html>

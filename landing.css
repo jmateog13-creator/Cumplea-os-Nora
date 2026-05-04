@@ -1,0 +1,361 @@
+/* ============================================================
+   LANDING HUB · Cumpleaños de Nora
+   ============================================================ */
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: linear-gradient(160deg, #ffe0f3 0%, #f5dcff 40%, #d8c4ff 70%, #b9f0ff 100%);
+}
+
+/* ----- FONDO Y EFECTOS ------------------------------------ */
+.hub-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 209, 102, 0.35), transparent 35%),
+    radial-gradient(circle at 80% 30%, rgba(180, 120, 255, 0.40), transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(255, 107, 181, 0.35), transparent 45%);
+  animation: hub-gira 30s infinite linear;
+}
+@keyframes hub-gira {
+  from { transform: rotate(0deg) scale(1.1); }
+  to   { transform: rotate(360deg) scale(1.1); }
+}
+
+.hub-estrellas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(white 1.5px, transparent 1.5px),
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(#ffd166 1.2px, transparent 1.2px);
+  background-size: 120px 120px, 80px 80px, 200px 200px;
+  background-position: 0 0, 40px 60px, 100px 30px;
+  opacity: 0.55;
+  animation: hub-titila 4s infinite ease-in-out alternate;
+}
+@keyframes hub-titila {
+  from { opacity: 0.35; }
+  to   { opacity: 0.7; }
+}
+
+#confeti {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ----- LAYOUT --------------------------------------------- */
+.hub {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 40px) clamp(16px, 4vw, 32px) 60px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vw, 32px);
+}
+
+/* ----- CABECERA ------------------------------------------- */
+.hub-cabecera {
+  text-align: center;
+  padding-top: clamp(10px, 3vw, 24px);
+}
+
+.hub-titulo {
+  font-family: 'Pacifico', cursive;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 8vw, 5rem);
+  line-height: 1.1;
+  margin: 0 0 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.t-feliz {
+  color: var(--col-rosa);
+  text-shadow: 0 4px 0 #fff, 0 6px 0 #91337a;
+  transform: rotate(-3deg);
+}
+.t-cumple {
+  color: var(--col-lila);
+  text-shadow: 0 4px 0 #fff, 0 6px 0 #5d3fc4;
+  transform: rotate(2deg);
+  font-size: 0.9em;
+}
+.t-nora {
+  color: white;
+  font-size: 1.4em;
+  background: linear-gradient(135deg, var(--col-oro), #ff9a00);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 4px 0 #fff) drop-shadow(0 6px 8px rgba(0,0,0,0.18));
+  transform: rotate(-1deg);
+  animation: hub-late 2s infinite ease-in-out;
+}
+@keyframes hub-late {
+  0%, 100% { transform: rotate(-1deg) scale(1); }
+  50%      { transform: rotate(-1deg) scale(1.04); }
+}
+
+.hub-sub {
+  text-align: center;
+  margin: 0 auto;
+  max-width: 520px;
+  font-size: 1.1em;
+  color: var(--col-noche);
+  font-weight: 600;
+}
+
+/* ----- NPC bocadillo embebido ----------------------------- */
+.hub-npc {
+  margin-top: 8px;
+}
+
+/* ----- TARJETAS DE RETOS --------------------------------- */
+/* Por defecto: 4 retos en fila + regalo debajo (full-width) */
+.hub-retos {
+  display: grid;
+  gap: clamp(20px, 2.5vw, 28px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+/* El regalo final ocupa todo el ancho debajo */
+.hub-retos .reto-final {
+  grid-column: 1 / -1;
+  max-width: 720px;
+  justify-self: center;
+  width: 100%;
+}
+
+.reto {
+  background: var(--col-papel);
+  border-radius: var(--r-grande);
+  padding: 38px 22px 22px;          /* extra arriba para el número */
+  position: relative;
+  box-shadow: var(--sombra-suave);
+  border: 4px solid var(--col-rosa-2);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.reto:hover {
+  transform: translateY(-6px) rotate(-0.3deg);
+  box-shadow: var(--sombra-fuerte), 0 0 0 4px rgba(255, 107, 181, 0.25);
+  border-color: var(--col-rosa);
+}
+
+.reto.completado {
+  background: linear-gradient(170deg, #fffbe9, #ffe6f3);
+  border-color: var(--col-oro);
+}
+.reto.completado::after {
+  content: '✓';
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  background: var(--col-oro);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 1.1em;
+  box-shadow: 0 3px 0 #b97400;
+  z-index: 2;
+}
+
+/* Número del reto: badge centrado en la parte superior */
+.reto-num {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 52px;
+  height: 52px;
+  padding: 0 14px;
+  background: linear-gradient(135deg, var(--col-rosa), var(--col-lila));
+  color: white;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Pacifico', cursive;
+  font-weight: 400;
+  font-size: 1.5em;
+  line-height: 1;
+  box-shadow: 0 5px 0 #91337a, 0 8px 18px rgba(255, 107, 181, 0.35);
+  border: 4px solid var(--col-papel);
+  z-index: 3;
+  white-space: nowrap;
+}
+.reto.completado .reto-num {
+  background: linear-gradient(135deg, var(--col-oro), #ff9a00);
+  box-shadow: 0 5px 0 #b97400, 0 8px 18px rgba(255, 209, 102, 0.5);
+  color: #5b3a00;
+}
+/* Para los emojis del regalo (🎁) que en lugar de número son icono */
+.reto-final .reto-num {
+  font-family: inherit;
+  font-size: 1.6em;
+}
+
+.reto-icono {
+  font-size: clamp(2.6rem, 7vw, 3.6rem);
+  margin: 4px 0 0;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.15));
+}
+
+.reto-titulo {
+  font-family: 'Pacifico', cursive;
+  margin: 0;
+  font-size: 1.5em;
+  color: var(--col-mar);
+}
+
+.reto-desc {
+  margin: 0;
+  font-size: 0.95em;
+  color: var(--col-noche);
+  opacity: 0.85;
+  flex: 1;
+}
+
+.reto-estado {
+  display: inline-block;
+  align-self: center;
+  font-size: 0.85em;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #ffe6f3;
+  color: var(--col-rosa);
+}
+.reto.completado .reto-estado {
+  background: var(--col-oro);
+  color: #5b3a00;
+}
+
+.reto-btn {
+  margin-top: 4px;
+  width: 100%;
+}
+
+/* ----- TARJETA REGALO FINAL ------------------------------- */
+.reto-final {
+  border-color: var(--col-oro);
+  background: linear-gradient(170deg, #fff5e1, #ffeed1);
+  position: relative;
+}
+.reto-final .reto-icono {
+  animation: regalo-rebota 1.6s infinite ease-in-out;
+}
+@keyframes regalo-rebota {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50%      { transform: translateY(-8px) rotate(2deg); }
+}
+
+.reto-progreso {
+  height: 14px;
+  background: rgba(43, 20, 80, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 4px 0;
+}
+.reto-progreso-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--col-rosa), var(--col-oro));
+  transition: width 0.6s cubic-bezier(.5,1.5,.5,1);
+  border-radius: inherit;
+}
+
+.reto-final.desbloqueado {
+  animation: regalo-desbloquea 0.8s ease-out;
+  box-shadow: 0 0 0 4px var(--col-oro), 0 12px 40px rgba(255, 209, 102, 0.5);
+}
+@keyframes regalo-desbloquea {
+  0%   { transform: scale(0.9); }
+  60%  { transform: scale(1.05) rotate(2deg); }
+  100% { transform: scale(1); }
+}
+
+/* ----- PIE ------------------------------------------------ */
+.hub-pie {
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.hub-firma {
+  font-style: italic;
+  color: var(--col-mar);
+  font-weight: 600;
+}
+
+/* ============================================================
+   RESPONSIVE — pantallas grandes, tablet, móvil
+   ============================================================ */
+
+/* Pantallas extra grandes (>1400): un poquito más de espacio */
+@media (min-width: 1400px) {
+  .hub { max-width: 1280px; }
+}
+
+/* Tablet horizontal (≤1100px): 4 cols pero más compactas */
+@media (max-width: 1100px) {
+  .reto { padding: 36px 18px 20px; }
+  .reto-titulo { font-size: 1.3em; }
+  .reto-desc   { font-size: 0.9em; }
+  .reto-icono  { font-size: clamp(2.4rem, 6vw, 3rem); }
+}
+
+/* Tablet vertical (≤900px): 2 columnas */
+@media (max-width: 900px) {
+  .hub-retos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Móvil grande (≤640px): NPC más pequeño, ajustes finos */
+@media (max-width: 640px) {
+  .hub-titulo  { font-size: clamp(2.2rem, 11vw, 3.4rem); }
+  .reto-num    { min-width: 44px; height: 44px; font-size: 1.3em; top: -20px; }
+  .reto.completado::after { width: 30px; height: 30px; top: 10px; right: 10px; }
+}
+
+/* Móvil pequeño (≤520px): 1 columna */
+@media (max-width: 520px) {
+  .hub-retos { grid-template-columns: 1fr; }
+  .hub { padding: 16px 14px 50px; }
+  .reto { padding: 32px 18px 20px; }
+}
+
+/* Móvil muy pequeño (≤380px): tipografía más comprimida */
+@media (max-width: 380px) {
+  .hub-titulo  { font-size: 2rem; }
+  .hub-sub     { font-size: 0.95em; }
+  .reto-titulo { font-size: 1.2em; }
+}
+
+/* Pie del hub */
+@media (max-width: 600px) {
+  .hub-pie {
+    justify-content: center;
+    text-align: center;
+    flex-direction: column;
+  }
+}

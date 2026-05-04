@@ -1,0 +1,699 @@
+/* ============================================================
+   EL CONCIERTO MÁGICO · Estilos pop pastel
+   Reescrito para Nora — paleta rosa/lila/dorado
+   ============================================================ */
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: 'Quicksand', 'Comic Sans MS', system-ui, sans-serif;
+    color: var(--col-noche);
+    background:
+        radial-gradient(circle at 15% 20%, rgba(255, 209, 102, 0.4), transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(180, 120, 255, 0.5), transparent 45%),
+        radial-gradient(circle at 50% 95%, rgba(255, 107, 181, 0.4), transparent 50%),
+        linear-gradient(160deg, #ffe0f3 0%, #f5dcff 40%, #d8c4ff 70%, #b9f0ff 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+* { box-sizing: border-box; }
+
+/* ----- BOTÓN VOLVER AL HUB -------------------------------- */
+.btn-volver-hub {
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 50;
+    background: var(--col-papel);
+    color: var(--col-rosa);
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.9em;
+    border: 3px solid var(--col-rosa);
+    box-shadow: 0 4px 0 #d480a8;
+    transition: transform 0.12s ease;
+}
+.btn-volver-hub:hover { transform: translateY(-2px); }
+.btn-volver-hub:active { transform: translateY(2px); box-shadow: 0 1px 0 #d480a8; }
+
+/* ----- PANTALLAS ------------------------------------------ */
+.pantalla {
+    display: none;
+    min-height: 100vh;
+    padding: 60px 20px 30px;
+    animation: fade-in 0.4s ease-out;
+}
+.pantalla.activa { display: flex; flex-direction: column; align-items: center; }
+
+@keyframes fade-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ----- LANDING -------------------------------------------- */
+.fum-magic {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(white 1.5px, transparent 1.5px),
+        radial-gradient(#ffd166 1.2px, transparent 1.2px);
+    background-size: 120px 120px, 200px 200px;
+    background-position: 0 0, 100px 30px;
+    opacity: 0.5;
+    animation: titila 4s infinite ease-in-out alternate;
+}
+@keyframes titila {
+    from { opacity: 0.3; }
+    to   { opacity: 0.6; }
+}
+
+.landing-contingut {
+    text-align: center;
+    max-width: 720px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: center;
+}
+
+.emblema-landing {
+    font-size: clamp(3rem, 8vw, 5rem);
+    filter: drop-shadow(0 6px 8px rgba(0,0,0,0.2));
+    animation: rebota 2s infinite ease-in-out;
+}
+@keyframes rebota {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50%      { transform: translateY(-10px) rotate(3deg); }
+}
+
+.titol-principal {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(2.4rem, 7vw, 4rem);
+    margin: 0;
+    line-height: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.titol-linia-1 {
+    color: var(--col-rosa);
+    text-shadow: 0 4px 0 #fff, 0 6px 0 #91337a;
+    transform: rotate(-2deg);
+}
+.titol-linia-2 {
+    color: var(--col-lila);
+    text-shadow: 0 4px 0 #fff, 0 6px 0 #5d3fc4;
+    transform: rotate(2deg);
+}
+
+.subtitol-arcane {
+    color: var(--col-mar);
+    font-size: 1.1em;
+    font-weight: 700;
+    margin: 0;
+    font-style: italic;
+}
+
+.zona-npc-intro {
+    width: 100%;
+    margin: 12px 0;
+}
+
+.botonera-landing {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    margin-top: 8px;
+}
+
+/* ----- BOTONES "ARCANE" reskin pop ------------------------ */
+.btn-arcane {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: none;
+    border-radius: 999px;
+    padding: 14px 28px;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 800;
+    font-size: 1.05em;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.2s ease;
+    letter-spacing: 0.5px;
+}
+.btn-principal {
+    background: linear-gradient(135deg, var(--col-rosa), var(--col-lila));
+    color: white;
+    box-shadow: 0 5px 0 #91337a, 0 8px 24px rgba(255, 107, 181, 0.4);
+}
+.btn-secundari {
+    background: var(--col-papel);
+    color: var(--col-rosa);
+    border: 3px solid var(--col-rosa);
+    box-shadow: 0 4px 0 #d480a8;
+}
+.btn-arcane:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.btn-arcane:active { transform: translateY(3px); }
+.btn-icona { font-size: 1.3em; }
+
+/* ----- TUTORIAL ------------------------------------------- */
+.pergami-tutorial {
+    background: var(--col-papel);
+    border-radius: var(--r-grande);
+    border: 4px solid var(--col-rosa-2);
+    padding: clamp(20px, 4vw, 36px);
+    max-width: 900px;
+    width: 100%;
+    box-shadow: var(--sombra-suave);
+    text-align: center;
+}
+.titol-pergami {
+    font-family: 'Pacifico', cursive;
+    color: var(--col-mar);
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    margin: 0 0 24px;
+}
+.passos-tutorial {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    margin-bottom: 24px;
+}
+.pas-tutorial {
+    background: linear-gradient(170deg, #ffeef7, #f3e6ff);
+    border-radius: var(--r-medio);
+    padding: 20px 16px;
+    position: relative;
+    border: 2px solid var(--col-lila-2);
+}
+.pas-numero {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--col-rosa), var(--col-lila));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    box-shadow: 0 3px 0 #91337a;
+}
+.pas-icona {
+    font-size: 2.4rem;
+    margin: 8px 0 4px;
+}
+.pas-tutorial h3 {
+    margin: 6px 0;
+    color: var(--col-rosa);
+    font-family: 'Pacifico', cursive;
+    font-weight: 400;
+    font-size: 1.2em;
+}
+.pas-tutorial p {
+    margin: 0;
+    font-size: 0.95em;
+    line-height: 1.4;
+}
+
+/* ----- SELECTOR DE NIVELES -------------------------------- */
+.capçalera-selector {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 900px;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.titol-selector {
+    font-family: 'Pacifico', cursive;
+    color: var(--col-mar);
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    margin: 0;
+    text-align: center;
+    flex: 1;
+}
+.btn-petit {
+    background: var(--col-papel);
+    border: 2px solid var(--col-rosa);
+    color: var(--col-rosa);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.1s ease;
+}
+.btn-petit:hover { transform: translateY(-1px); }
+
+.instruccio-selector {
+    text-align: center;
+    color: var(--col-noche);
+    font-weight: 600;
+    margin: 0 0 24px;
+    max-width: 600px;
+}
+
+.graella-nivells {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 16px;
+    width: 100%;
+    max-width: 900px;
+    margin-bottom: 24px;
+}
+
+.cel-nivell {
+    background: var(--col-papel);
+    border-radius: var(--r-medio);
+    padding: 16px 12px;
+    text-align: center;
+    border: 3px solid var(--col-rosa-2);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: var(--sombra-suave);
+    min-height: 130px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+}
+.cel-nivell:hover {
+    transform: translateY(-4px) rotate(-1deg);
+    box-shadow: var(--sombra-fuerte);
+}
+.cel-nivell.bloquejat {
+    background: rgba(255, 245, 251, 0.5);
+    cursor: not-allowed;
+    opacity: 0.6;
+    border-color: #ccc;
+}
+.cel-nivell.bloquejat:hover { transform: none; }
+.cel-nivell.completat {
+    background: linear-gradient(170deg, #fffbe9, #ffe6f3);
+    border-color: var(--col-oro);
+}
+.cel-num {
+    font-size: 1.6em;
+    font-weight: 900;
+    color: var(--col-rosa);
+}
+.cel-icona {
+    font-size: 2rem;
+}
+.cel-rang {
+    font-size: 0.85em;
+    font-weight: 700;
+    color: var(--col-mar);
+}
+
+.llegenda-rangs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 14px;
+    max-width: 900px;
+    width: 100%;
+    margin-top: 8px;
+}
+.rang {
+    background: rgba(255, 255, 255, 0.7);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.85em;
+    color: var(--col-noche);
+    border: 1.5px solid var(--col-lila-2);
+}
+.rang b { color: var(--col-rosa); }
+
+/* ----- HUD ------------------------------------------------ */
+.hud-superior {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    max-width: 1000px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+.hud-info {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    flex: 1;
+}
+.hud-nivell {
+    background: var(--col-papel);
+    color: var(--col-rosa);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 800;
+    border: 2px solid var(--col-rosa);
+}
+.hud-rang {
+    color: var(--col-mar);
+    font-weight: 700;
+    font-style: italic;
+}
+.hud-mana { display: flex; align-items: center; gap: 8px; }
+.mana-label { font-weight: 700; }
+.mana-orbs { display: flex; gap: 4px; }
+.mana-orb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ff97cf, var(--col-rosa));
+    box-shadow: 0 0 10px rgba(255, 107, 181, 0.5);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.mana-orb.gastada {
+    background: radial-gradient(circle at 35% 35%, #ddd, #999);
+    box-shadow: none;
+    transform: scale(0.8);
+    opacity: 0.5;
+}
+
+.hud-progres {
+    width: 100%;
+    max-width: 1000px;
+    margin-bottom: 16px;
+    background: var(--col-papel);
+    border-radius: var(--r-medio);
+    padding: 10px 16px;
+    border: 2px solid var(--col-lila-2);
+}
+.progres-label {
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--col-mar);
+}
+.progres-barra {
+    height: 14px;
+    background: rgba(180, 120, 255, 0.15);
+    border-radius: 999px;
+    overflow: hidden;
+}
+.progres-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--col-rosa), var(--col-oro));
+    border-radius: inherit;
+    transition: width 0.4s ease;
+}
+
+/* ----- ZONA DE JUEGO -------------------------------------- */
+.zona-joc {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) 2fr;
+    gap: clamp(16px, 3vw, 32px);
+    width: 100%;
+    max-width: 1100px;
+    align-items: center;
+    flex: 1;
+}
+
+/* ESFERA */
+.zona-esfera {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+.esfera-cristall {
+    width: clamp(140px, 22vw, 220px);
+    height: clamp(140px, 22vw, 220px);
+    border: none;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fff5fb, var(--col-rosa-2) 50%, var(--col-lila));
+    cursor: pointer;
+    position: relative;
+    box-shadow: 0 0 40px rgba(180, 120, 255, 0.55), inset 0 0 40px rgba(255, 255, 255, 0.4);
+    transition: transform 0.15s ease;
+}
+.esfera-cristall:hover { transform: scale(1.04); }
+.esfera-cristall:active { transform: scale(0.98); }
+.esfera-cristall.reproduint {
+    animation: pulso-mana 1.5s ease-out;
+}
+@keyframes pulso-mana {
+    0%   { box-shadow: 0 0 40px rgba(180, 120, 255, 0.55); }
+    50%  { box-shadow: 0 0 80px rgba(255, 209, 102, 0.85), inset 0 0 60px rgba(255,255,255,0.6); }
+    100% { box-shadow: 0 0 40px rgba(180, 120, 255, 0.55); }
+}
+.esfera-anell-extern, .esfera-anell-intern {
+    position: absolute;
+    border-radius: 50%;
+    border: 3px dashed rgba(255, 255, 255, 0.6);
+    animation: gira 18s infinite linear;
+}
+.esfera-anell-extern { inset: -10px; }
+.esfera-anell-intern { inset: 10px; animation-direction: reverse; animation-duration: 12s; }
+@keyframes gira { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+.esfera-nucli {
+    position: absolute;
+    inset: 25%;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--col-mar);
+    font-weight: 800;
+}
+.esfera-icona { font-size: 2rem; }
+.esfera-text { font-size: 0.85em; line-height: 1.1; text-align: center; margin-top: 4px; }
+
+.instruccio-esfera {
+    margin: 0;
+    color: var(--col-mar);
+    font-weight: 700;
+    text-align: center;
+}
+
+/* GRIMORIO + PENTAGRAMA */
+.zona-grimori { display: flex; align-items: center; justify-content: center; }
+.grimori-llibre {
+    background: var(--col-papel);
+    border-radius: var(--r-grande);
+    border: 4px solid var(--col-oro);
+    padding: 20px 16px;
+    width: 100%;
+    max-width: 640px;
+    position: relative;
+    box-shadow: var(--sombra-fuerte);
+}
+.ornament {
+    position: absolute;
+    font-size: 1.3rem;
+    color: var(--col-oro);
+}
+.ornament-tl { top: 8px; left: 12px; }
+.ornament-tr { top: 8px; right: 12px; }
+.ornament-bl { bottom: 8px; left: 12px; }
+.ornament-br { bottom: 8px; right: 12px; }
+
+.grimori-pagina { padding: 20px 12px; }
+
+.pentagrama-contenidor {
+    width: 100%;
+    height: clamp(220px, 32vw, 280px);
+    position: relative;
+}
+
+.pentagrama {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #fffaf2, #fff);
+    border-radius: var(--r-pequeno);
+}
+
+.clau-sol {
+    position: absolute;
+    left: 8px;
+    bottom: -10%;
+    height: 120%;
+    color: var(--col-mar);
+}
+
+.linia-pentagrama {
+    position: absolute;
+    left: 8%;
+    right: 4%;
+    height: 2px;
+    background: var(--col-mar);
+    opacity: 0.7;
+}
+.linia-pentagrama[data-linia="1"] { bottom: 0%; }
+.linia-pentagrama[data-linia="2"] { bottom: 25%; }
+.linia-pentagrama[data-linia="3"] { bottom: 50%; }
+.linia-pentagrama[data-linia="4"] { bottom: 75%; }
+.linia-pentagrama[data-linia="5"] { bottom: 100%; }
+
+.linies-extra { position: absolute; inset: 0; pointer-events: none; }
+.linia-extra {
+    position: absolute;
+    width: 32px;
+    height: 2px;
+    background: var(--col-mar);
+    opacity: 0.7;
+    transform: translate(-50%, 50%);
+}
+
+.runes-contenidor { position: absolute; inset: 0; }
+.runa {
+    position: absolute;
+    transform: translate(-50%, 50%);
+    width: clamp(38px, 6vw, 48px);
+    height: clamp(38px, 6vw, 48px);
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--col-rosa), var(--col-lila));
+    color: white;
+    font-size: 1.4em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(180, 120, 255, 0.4);
+    transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+    user-select: none;
+}
+.runa:hover { transform: translate(-50%, 50%) scale(1.15); }
+.runa:active { transform: translate(-50%, 50%) scale(0.95); }
+.runa.encert {
+    background: linear-gradient(135deg, var(--col-oro), #ff9a00);
+    animation: encert-puls 0.6s ease-out;
+    box-shadow: 0 0 30px var(--col-oro);
+}
+@keyframes encert-puls {
+    0%   { transform: translate(-50%, 50%) scale(1); }
+    50%  { transform: translate(-50%, 50%) scale(1.4); }
+    100% { transform: translate(-50%, 50%) scale(1); }
+}
+.runa.error {
+    background: #888;
+    animation: error-shake 0.4s ease-in-out;
+}
+@keyframes error-shake {
+    0%, 100% { transform: translate(-50%, 50%); }
+    25%      { transform: translate(-65%, 50%); }
+    75%      { transform: translate(-35%, 50%); }
+}
+
+.revelacio-nota {
+    text-align: center;
+    margin-top: 12px;
+    font-family: 'Pacifico', cursive;
+    font-size: 1.6em;
+    color: var(--col-rosa);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    min-height: 1.6em;
+}
+.revelacio-nota.visible { opacity: 1; }
+
+/* ----- NPC FIJO EN PARTIDA -------------------------------- */
+.npc-juego-cont {
+    position: fixed;
+    bottom: 16px;
+    left: 16px;
+    z-index: 80;
+    pointer-events: none;
+}
+@media (max-width: 720px) {
+    .npc-juego-cont { bottom: 8px; left: 8px; }
+}
+
+/* ----- MODALES -------------------------------------------- */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(43, 20, 80, 0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+    animation: fade-in 0.3s ease-out;
+}
+.modal-overlay.activa { display: flex; }
+.modal-contingut {
+    background: var(--col-papel);
+    border-radius: var(--r-grande);
+    padding: clamp(24px, 4vw, 40px);
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    border: 4px solid var(--col-oro);
+    box-shadow: var(--sombra-fuerte);
+    animation: modal-aparece 0.4s cubic-bezier(.5,1.5,.5,1);
+}
+.modal-victoria { border-color: var(--col-oro); }
+.modal-derrota { border-color: var(--col-lila); }
+@keyframes modal-aparece {
+    from { transform: scale(0.7); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+}
+.modal-icona {
+    font-size: 3.5rem;
+    margin-bottom: 8px;
+}
+.modal-contingut h2 {
+    font-family: 'Pacifico', cursive;
+    color: var(--col-rosa);
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    margin: 0 0 8px;
+}
+.modal-contingut p {
+    margin: 4px 0;
+    font-size: 1.05em;
+}
+.modal-rang {
+    color: var(--col-mar);
+    font-style: italic;
+    font-weight: 700;
+}
+.modal-botonera {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* ----- RESPONSIVE ----------------------------------------- */
+@media (max-width: 800px) {
+    .zona-joc {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .pantalla { padding-top: 70px; }
+}
+
+@media (max-width: 500px) {
+    .botonera-landing { flex-direction: column; width: 100%; }
+    .btn-arcane { width: 100%; }
+    .hud-superior { font-size: 0.85em; }
+    .runa { font-size: 1.1em; }
+    .esfera-cristall { width: 160px; height: 160px; }
+}

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>El Concierto Mágico · Cumple de Nora</title>
+    <link rel="stylesheet" href="../comun.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Botón volver al hub -->
+    <a class="btn-volver-hub" href="../index.html" title="Volver al menú">⟵ Volver</a>
+
+    <!-- ============================================== -->
+    <!-- PANTALLA 1: LANDING + INTRO ESTELA              -->
+    <!-- ============================================== -->
+    <div id="pantalla-landing" class="pantalla activa">
+        <div class="fum-magic"></div>
+        <div class="landing-contingut">
+            <div class="emblema-landing">🔮</div>
+            <h1 class="titol-principal">
+                <span class="titol-linia-1">El Concierto</span>
+                <span class="titol-linia-2">Mágico</span>
+            </h1>
+            <p class="subtitol-arcane">~ Adivina las notas con Estela ~</p>
+
+            <div class="zona-npc-intro" id="zona-npc-intro"></div>
+
+            <div class="botonera-landing">
+                <button class="btn-arcane btn-principal" id="btn-comencar">
+                    <span class="btn-icona">🎤</span>
+                    <span class="btn-text">¡EMPEZAR!</span>
+                </button>
+                <button class="btn-arcane btn-secundari" id="btn-tutorial">
+                    <span class="btn-icona">📖</span>
+                    <span class="btn-text">CÓMO SE JUEGA</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- PANTALLA 2: TUTORIAL                            -->
+    <!-- ============================================== -->
+    <div id="pantalla-tutorial" class="pantalla">
+        <div class="pergami-tutorial">
+            <h2 class="titol-pergami">~ Cómo se juega ~</h2>
+
+            <div class="passos-tutorial">
+                <div class="pas-tutorial">
+                    <div class="pas-numero">1</div>
+                    <div class="pas-icona">🔮</div>
+                    <h3>Escucha la nota</h3>
+                    <p>Pulsa la bola mágica brillante. Escucharás un sonido: es una nota musical escondida.</p>
+                </div>
+
+                <div class="pas-tutorial">
+                    <div class="pas-numero">2</div>
+                    <div class="pas-icona">✨</div>
+                    <h3>Elige el símbolo</h3>
+                    <p>En el pentagrama (las cinco líneas) verás varios símbolos brillantes. Cada uno es una nota.</p>
+                </div>
+
+                <div class="pas-tutorial">
+                    <div class="pas-numero">3</div>
+                    <div class="pas-icona">🎶</div>
+                    <h3>¡Acierta!</h3>
+                    <p>Pulsa el símbolo de la nota que has oído. Si fallas pierdes un corazón ❤. ¡Tienes 5!</p>
+                </div>
+            </div>
+
+            <button class="btn-arcane btn-principal" id="btn-tutorial-fet">
+                <span class="btn-icona">▶</span>
+                <span class="btn-text">¡Entendido, Nora!</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- PANTALLA 3: SELECTOR DE NIVELES                 -->
+    <!-- ============================================== -->
+    <div id="pantalla-selector" class="pantalla">
+        <div class="capçalera-selector">
+            <button class="btn-petit" id="btn-tornar-landing">⟵ Atrás</button>
+            <h2 class="titol-selector">~ Tus 5 retos mágicos ~</h2>
+            <button class="btn-petit" id="btn-reset-progress">↺ Reset</button>
+        </div>
+        <p class="instruccio-selector">Cada nivel que superes desbloquea el siguiente.</p>
+        <div class="graella-nivells" id="graella-nivells"></div>
+        <div class="llegenda-rangs">
+            <span class="rang"><b>1-2</b> · DO MI SOL</span>
+            <span class="rang"><b>3</b> · RE FA LA</span>
+            <span class="rang"><b>4</b> · 5 notas</span>
+            <span class="rang"><b>5</b> · ¡Reto final!</span>
+        </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- PANTALLA 4: EL JUEGO                            -->
+    <!-- ============================================== -->
+    <div id="pantalla-joc" class="pantalla">
+        <div class="hud-superior">
+            <button class="btn-petit" id="btn-tornar-mapa">⟵ Mapa</button>
+            <div class="hud-info">
+                <span class="hud-nivell">Nivel <span id="hud-num-nivell">1</span></span>
+                <span class="hud-rang" id="hud-rang">Aprendiz</span>
+            </div>
+            <div class="hud-mana">
+                <span class="mana-label">Vidas:</span>
+                <span class="mana-orbs" id="mana-orbs"></span>
+            </div>
+        </div>
+
+        <div class="hud-progres">
+            <div class="progres-label">
+                Aciertos: <span id="encerts-actuals">0</span> / <span id="encerts-objectiu">3</span>
+            </div>
+            <div class="progres-barra">
+                <div class="progres-fill" id="progres-fill"></div>
+            </div>
+        </div>
+
+        <div class="zona-joc">
+
+            <div class="zona-esfera">
+                <button class="esfera-cristall" id="btn-escoltar">
+                    <div class="esfera-anell-extern"></div>
+                    <div class="esfera-anell-intern"></div>
+                    <div class="esfera-nucli">
+                        <span class="esfera-icona">🔮</span>
+                        <span class="esfera-text">Escuchar<br>nota</span>
+                    </div>
+                </button>
+                <p class="instruccio-esfera">Pulsa para oírla otra vez</p>
+            </div>
+
+            <div class="zona-grimori">
+                <div class="grimori-llibre">
+                    <div class="ornament ornament-tl">⭐</div>
+                    <div class="ornament ornament-tr">⭐</div>
+                    <div class="ornament ornament-bl">⭐</div>
+                    <div class="ornament ornament-br">⭐</div>
+                    <div class="grimori-pagina">
+                        <div class="pentagrama-contenidor">
+                            <div class="pentagrama" id="pentagrama">
+                                <svg class="clau-sol" viewBox="0 0 70 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <circle cx="35" cy="240" r="30" fill="none" stroke="currentColor" stroke-width="6"/>
+                                    <path d="M35 210 C35 170 26 130 35 90 C42 60 64 60 64 92 C64 122 46 138 35 138"
+                                          fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="56" cy="92" r="5" fill="currentColor"/>
+                                    <path d="M35 270 C35 310 28 340 18 340 C7 340 3 330 3 322 C3 312 13 306 22 306 C32 306 38 314 38 324"
+                                          fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <div class="linia-pentagrama" data-linia="5"></div>
+                                <div class="linia-pentagrama" data-linia="4"></div>
+                                <div class="linia-pentagrama" data-linia="3"></div>
+                                <div class="linia-pentagrama" data-linia="2"></div>
+                                <div class="linia-pentagrama" data-linia="1"></div>
+                                <div class="linies-extra" id="linies-extra"></div>
+                                <div class="runes-contenidor" id="runes-contenidor"></div>
+                            </div>
+                        </div>
+                        <div class="revelacio-nota" id="revelacio-nota"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- NPC fijo Estela maga (esquina inferior izquierda) -->
+        <div class="npc-juego-cont" id="npc-juego-cont"></div>
+
+        <!-- Modal Victoria -->
+        <div class="modal-overlay" id="modal-victoria">
+            <div class="modal-contingut modal-victoria">
+                <div class="modal-icona">🎉✨</div>
+                <h2>¡Bravo, Nora!</h2>
+                <p>Has completado el Nivel <span id="modal-victoria-nivell">1</span></p>
+                <p class="modal-rang" id="modal-victoria-rang"></p>
+                <div class="modal-botonera">
+                    <button class="btn-arcane btn-secundari" id="btn-modal-mapa">↩ Mapa</button>
+                    <button class="btn-arcane btn-principal" id="btn-modal-seguent">Siguiente ▶</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Final del juego -->
+        <div class="modal-overlay" id="modal-final">
+            <div class="modal-contingut modal-victoria">
+                <div class="modal-icona">🌟🎂🌟</div>
+                <h2>¡Has terminado, Nora!</h2>
+                <p>Acabas de superar mi primer reto. ¡Eres un crack!</p>
+                <p class="modal-rang">~ Reto 1 conseguido ~</p>
+                <div class="modal-botonera">
+                    <a class="btn-arcane btn-principal" href="../index.html">🏠 Volver al hub</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Derrota -->
+        <div class="modal-overlay" id="modal-derrota">
+            <div class="modal-contingut modal-derrota">
+                <div class="modal-icona">💔</div>
+                <h2>¡Vaya, Nora!</h2>
+                <p>Se te han acabado las vidas. ¡No pasa nada, vuelve a probar!</p>
+                <div class="modal-botonera">
+                    <button class="btn-arcane btn-secundari" id="btn-modal-mapa-derrota">↩ Mapa</button>
+                    <button class="btn-arcane btn-principal" id="btn-modal-reintentar">↺ Reintentar</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="../comun.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

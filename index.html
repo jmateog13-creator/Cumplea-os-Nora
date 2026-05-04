@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>¡Feliz cumpleaños, Nora! 🎂</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="comun.css" />
+  <link rel="stylesheet" href="landing.css" />
+</head>
+<body>
+
+  <!-- Fondo: degradado + estrellas + confeti -->
+  <div class="hub-fondo"></div>
+  <div class="hub-estrellas" aria-hidden="true"></div>
+  <canvas id="confeti" aria-hidden="true"></canvas>
+
+  <main class="hub">
+
+    <header class="hub-cabecera">
+      <h1 class="hub-titulo">
+        <span class="t-feliz">¡Feliz</span>
+        <span class="t-cumple">Cumpleaños!</span>
+        <span class="t-nora">Nora</span>
+      </h1>
+      <p class="hub-sub">Tu regalo de cumpleaños es una mini aventura ✨ ¡Vamos juntas!</p>
+    </header>
+
+    <!-- Bocadillo del NPC -->
+    <section class="hub-npc" id="hub-npc"></section>
+
+    <!-- Tarjetas de los retos: 4 en fila + regalo debajo -->
+    <section class="hub-retos">
+
+      <article class="reto" data-reto="juego1">
+        <div class="reto-num">1</div>
+        <div class="reto-icono">🔮</div>
+        <h2 class="reto-titulo">El Concierto Mágico</h2>
+        <p class="reto-desc">Adivina las notas con la maga Estela.</p>
+        <div class="reto-estado" data-estado="juego1">Pendiente</div>
+        <a class="btn-pop reto-btn" href="Alquimista-dels-Sons-main/index.html">Jugar ▶</a>
+      </article>
+
+      <article class="reto" data-reto="juego2">
+        <div class="reto-num">2</div>
+        <div class="reto-icono">🍣</div>
+        <h2 class="reto-titulo">Cocina Pop en Tokio</h2>
+        <p class="reto-desc">Atrapa las notas con la chef Estela.</p>
+        <div class="reto-estado" data-estado="juego2">Pendiente</div>
+        <a class="btn-pop reto-btn" href="Maki-Notes-main/index.html">Jugar ▶</a>
+      </article>
+
+      <article class="reto" data-reto="juego3">
+        <div class="reto-num">3</div>
+        <div class="reto-icono">🧭</div>
+        <h2 class="reto-titulo">La Rosa de los Sonidos</h2>
+        <p class="reto-desc">Aventura pirata con la capitana Estela.</p>
+        <div class="reto-estado" data-estado="juego3">Pendiente</div>
+        <a class="btn-pop reto-btn" href="Rosa-dels-Sons/index.html">Jugar ▶</a>
+      </article>
+
+      <article class="reto" data-reto="comic">
+        <div class="reto-num">4</div>
+        <div class="reto-icono">📖</div>
+        <h2 class="reto-titulo">El Cómic Secreto</h2>
+        <p class="reto-desc">Lee la historia y supera el cuestionario.</p>
+        <div class="reto-estado" data-estado="comic">Pendiente</div>
+        <a class="btn-pop reto-btn" href="Comic/index.html">Leer ▶</a>
+      </article>
+
+      <article class="reto reto-final" data-reto="regalo">
+        <div class="reto-num">🎁</div>
+        <div class="reto-icono">🎂</div>
+        <h2 class="reto-titulo">Tu Regalo Final</h2>
+        <p class="reto-desc" id="regalo-desc">Completa los 4 retos para desbloquearlo.</p>
+        <div class="reto-progreso">
+          <div class="reto-progreso-fill" id="reto-progreso-fill"></div>
+        </div>
+        <a class="btn-pop dorado reto-btn" id="reto-regalo-btn" href="Regalo Final/index.html" aria-disabled="true">🔒 Bloqueado</a>
+      </article>
+
+    </section>
+
+    <footer class="hub-pie">
+      <button type="button" class="btn-pop outline" id="btn-reset">↺ Reiniciar todo</button>
+<span class="hub-firma">Hecho con cariño · 4 de mayo</span>
+    </footer>
+
+  </main>
+
+  <script src="comun.js"></script>
+  <script src="landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>La Rosa de los Sonidos · Cumple de Nora</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../comun.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Botón volver al hub -->
+    <a class="btn-volver-hub" href="../index.html" title="Volver al menú">⟵ Volver</a>
+
+    <!-- Escenario compartido -->
+    <div class="escenari-global">
+        <div class="cel">
+            <div class="sol"></div>
+            <div class="nuvol nuvol-1"></div>
+            <div class="nuvol nuvol-2"></div>
+            <div class="nuvol nuvol-3"></div>
+        </div>
+        <div class="mar">
+            <div class="ona ona-1"></div>
+            <div class="ona ona-2"></div>
+            <div class="ona ona-3"></div>
+        </div>
+        <div class="vaixell">
+            <div class="bandera">
+                <div class="pal-bandera"></div>
+                <div class="drap-bandera"><span class="calavera">☠️</span></div>
+            </div>
+            <div class="pal-major"></div>
+            <div class="vela vela-superior">
+                <div class="ratlla"></div><div class="ratlla"></div>
+            </div>
+            <div class="vela vela-inferior">
+                <div class="ratlla"></div><div class="ratlla"></div><div class="ratlla"></div>
+            </div>
+            <div class="casc">
+                <div class="finestra"></div><div class="finestra"></div><div class="finestra"></div>
+                <div class="llista-fusta"></div>
+                <div class="esquerda esquerda-1"></div>
+                <div class="esquerda esquerda-2"></div>
+            </div>
+            <div class="fum"></div>
+            <div class="esquitxos"></div>
+        </div>
+        <div class="aigua-pujant" id="aiguaPujant"></div>
+    </div>
+
+    <div class="flash-dany" id="flashDany"></div>
+    <div class="indicador-dany" id="indicadorDany"></div>
+
+    <!-- PANTALLA 1 — MENÚ PRINCIPAL -->
+    <div class="pantalla activa" id="pantallaMenu">
+        <div class="menu-contingut">
+            <div class="logo-gran">
+                <div class="compass-rosa">
+                    <div class="punta nord">N</div>
+                    <div class="punta sud">S</div>
+                    <div class="punta est">E</div>
+                    <div class="punta oest">O</div>
+                    <div class="centre-compass" id="centreCompass"></div>
+                </div>
+            </div>
+            <h1 class="titol-gran">La Rosa de los Sonidos</h1>
+            <p class="subtitol">⚓ Aventura pirata para Nora ⚓</p>
+
+            <div class="botons-menu">
+                <button class="boto-menu boto-principal" id="botoJugar">
+                    <span class="icona-boto">⚔️</span>
+                    <span class="text-boto">¡A NAVEGAR!</span>
+                </button>
+                <button class="boto-menu boto-secundari" id="botoComEsJuga">
+                    <span class="icona-boto">📜</span>
+                    <span class="text-boto">CÓMO SE JUEGA</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANTALLA 2 — SELECTOR DE NIVELES -->
+    <div class="pantalla" id="pantallaSelector">
+        <div class="capcalera-pantalla">
+            <button class="boto-tornar" id="botoTornarMenu1">← Atrás</button>
+            <h2 class="titol-pantalla">🗺️ Tus 2 Tesoros 🗺️</h2>
+            <div class="spacer"></div>
+        </div>
+
+        <div class="pergami-selector">
+            <p class="intro-selector">
+                Capitana Nora, escoge la travesía. Cada tesoro te acerca al regalo final.
+            </p>
+            <div class="graella-nivells" id="graellaNivells"></div>
+        </div>
+    </div>
+
+    <!-- PANTALLA 3 — TUTORIAL -->
+    <div class="pantalla" id="pantallaTutorial">
+        <div class="capcalera-pantalla">
+            <button class="boto-tornar" id="botoTornarMenu2">← Atrás</button>
+            <h2 class="titol-pantalla">📜 Cómo se juega 📜</h2>
+            <div class="progres-tutorial" id="progresTutorial">Paso 1/5</div>
+        </div>
+
+        <div class="zona-tutorial">
+            <div class="tutorial-npc">
+                <div class="retrat tutorial-retrat" id="tutorialRetrat"></div>
+                <div class="quadre-dialeg tutorial-dialeg">
+                    <div class="nom-npc">Capitana Estela 🏴‍☠️</div>
+                    <div class="text-dialeg" id="textTutorial">...</div>
+                </div>
+            </div>
+
+            <div class="demo-tutorial">
+                <button class="boto-escoltar" id="botoEscoltarTutorial">
+                    <span class="icona-vent">🎵</span>
+                    <span>Escuchar viento</span>
+                </button>
+                <div class="indicador-so">
+                    <span class="bombeta" id="tutBombetaP1">●</span>
+                    <span class="bombeta" id="tutBombetaP2">●</span>
+                </div>
+
+                <div class="botons-accio" id="botonsTutorial">
+                    <button class="boto-accio puja" id="tutBotoPuja" disabled>
+                        <span class="fletxa">↑</span>
+                        <span class="etiqueta-boto">SUBE</span>
+                    </button>
+                    <button class="boto-accio igual" id="tutBotoIgual" disabled>
+                        <span class="fletxa">—</span>
+                        <span class="etiqueta-boto">IGUAL</span>
+                    </button>
+                    <button class="boto-accio baixa" id="tutBotoBaixa" disabled>
+                        <span class="fletxa">↓</span>
+                        <span class="etiqueta-boto">BAJA</span>
+                    </button>
+                </div>
+
+                <div class="navegacio-tutorial">
+                    <button class="boto-nav" id="botoTutAnterior" disabled>◀ Anterior</button>
+                    <button class="boto-nav boto-nav-principal" id="botoTutSeguent">Siguiente ▶</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANTALLA 4 — JUEGO -->
+    <div class="pantalla" id="pantallaJoc">
+        <header class="hud">
+            <div class="hud-superior">
+                <button class="boto-tornar petit" id="botoSortirJoc">← Mapa</button>
+                <h1 class="titol">⚓ La Rosa de los Sonidos ⚓</h1>
+                <div class="spacer"></div>
+            </div>
+            <div class="marcadors">
+                <div class="marcador">
+                    <span class="etiqueta">Nivel</span>
+                    <span class="valor" id="valorNivell">1</span>
+                    <span class="nom-nivell" id="nomNivell">Mar en Calma</span>
+                </div>
+                <div class="marcador">
+                    <span class="etiqueta">Tesoro</span>
+                    <span class="valor-tresor" id="nomTresor">El doblón perdido</span>
+                </div>
+                <div class="marcador">
+                    <span class="etiqueta">Sonidos</span>
+                    <span class="valor"><span id="valorSons">0</span> / <span id="valorMaxSons">8</span></span>
+                </div>
+                <div class="marcador">
+                    <span class="etiqueta">Casco</span>
+                    <span class="valor casc-tascons" id="valorVides"></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- NPC en el juego -->
+        <section class="zona-npc">
+            <div class="retrat" id="retratJoc"></div>
+            <div class="quadre-dialeg">
+                <div class="nom-npc">Capitana Estela 🏴‍☠️</div>
+                <div class="text-dialeg" id="textDialeg">
+                    ¡Nora, pulsa "Escuchar viento" para empezar!
+                </div>
+            </div>
+        </section>
+
+        <!-- Botón central -->
+        <div class="zona-central">
+            <button class="boto-escoltar" id="botoEscoltar">
+                <span class="icona-vent">🎵</span>
+                <span>Escuchar viento</span>
+            </button>
+            <div class="indicador-so">
+                <span class="bombeta" id="bombetaP1">●</span>
+                <span class="bombeta" id="bombetaP2">●</span>
+            </div>
+        </div>
+
+        <!-- Zona acción -->
+        <section class="zona-accio">
+            <div class="titol-accio">¿Por dónde sopla el viento, Nora?</div>
+            <div class="botons-accio">
+                <button class="boto-accio puja" id="botoPuja" disabled>
+                    <span class="fletxa">↑</span>
+                    <span class="etiqueta-boto">SUBE</span>
+                </button>
+                <button class="boto-accio igual" id="botoIgual" disabled>
+                    <span class="fletxa">—</span>
+                    <span class="etiqueta-boto">IGUAL</span>
+                </button>
+                <button class="boto-accio baixa" id="botoBaixa" disabled>
+                    <span class="fletxa">↓</span>
+                    <span class="etiqueta-boto">BAJA</span>
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal de fin de nivel / derrota -->
+    <div class="modal-ocult" id="modal">
+        <div class="contingut-modal">
+            <h2 id="titolModal">¡Tierra a la vista!</h2>
+            <p id="textModal">Has superado el nivel.</p>
+            <div class="botons-modal">
+                <button class="boto-modal" id="botoModal">Continuar</button>
+                <button class="boto-modal secundari" id="botoModalMenu">Mapa</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal final del juego (al terminar nivel 2) -->
+    <div class="modal-ocult" id="modalFinal">
+        <div class="contingut-modal">
+            <h2>🌟 ¡Lo conseguiste, Nora! 🌟</h2>
+            <p>Has terminado mi reto pirata. ¡Eres la mejor capitana de los siete mares!</p>
+            <p style="font-style:italic; opacity:0.85;">~ Reto 3 conseguido ~</p>
+            <div class="botons-modal">
+                <a class="boto-modal" href="../index.html">🏠 Volver al hub</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="../comun.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

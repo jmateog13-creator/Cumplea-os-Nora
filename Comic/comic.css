@@ -1,0 +1,299 @@
+/* ============================================================
+   COMIC · Página de lectura + cuestionario
+   ============================================================ */
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(160deg, #ffe0f3 0%, #f5dcff 40%, #d8c4ff 70%, #b9f0ff 100%);
+  background-attachment: fixed;
+  font-family: 'Quicksand', 'Comic Sans MS', system-ui, sans-serif;
+  color: var(--col-noche);
+  overflow-x: hidden;
+}
+
+* { box-sizing: border-box; }
+
+/* Botón volver */
+.btn-volver-hub {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 50;
+  background: var(--col-papel);
+  color: var(--col-rosa);
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.9em;
+  border: 3px solid var(--col-rosa);
+  box-shadow: 0 4px 0 #d480a8;
+}
+.btn-volver-hub:hover { transform: translateY(-2px); }
+
+/* Layout */
+.comic {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px clamp(16px, 4vw, 32px) 40px;
+  min-height: 100vh;
+}
+
+.comic-pantalla {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  animation: fade-in 0.4s ease-out;
+}
+.comic-pantalla.activa { display: flex; }
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.comic-cabecera {
+  text-align: center;
+  margin-bottom: 8px;
+}
+.comic-titulo {
+  font-family: 'Pacifico', cursive;
+  font-size: clamp(2.4rem, 7vw, 4rem);
+  color: var(--col-rosa);
+  text-shadow: 0 4px 0 #fff, 0 6px 0 #91337a;
+  margin: 0;
+}
+
+.comic-npc {
+  width: 100%;
+  max-width: 720px;
+}
+
+.comic-cta {
+  margin-top: 16px;
+}
+
+/* ----- VISOR PDF ----------------------------------------- */
+.comic-pdf-cabecera {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.comic-pdf-titulo {
+  font-family: 'Pacifico', cursive;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  color: var(--col-mar);
+  margin: 0;
+  text-align: center;
+  flex: 1;
+}
+
+.comic-pdf-visor {
+  width: 100%;
+  background: var(--col-papel);
+  border: 4px solid var(--col-rosa-2);
+  border-radius: var(--r-grande);
+  overflow: hidden;
+  box-shadow: var(--sombra-fuerte);
+  position: relative;
+  height: clamp(420px, 75vh, 800px);
+}
+.comic-pdf-visor iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+.comic-pdf-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  background: linear-gradient(170deg, #fff5fb, #f3e6ff);
+}
+.comic-pdf-visor iframe { position: relative; z-index: 1; background: transparent; }
+.comic-pdf-fallback h3 {
+  font-family: 'Pacifico', cursive;
+  color: var(--col-rosa);
+  font-size: 1.6rem;
+}
+.comic-pdf-fallback code {
+  background: rgba(180, 120, 255, 0.15);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-family: monospace;
+}
+
+/* ----- CUESTIONARIO -------------------------------------- */
+.comic-quiz-cabecera {
+  text-align: center;
+  width: 100%;
+  max-width: 700px;
+}
+.comic-quiz-titulo {
+  font-family: 'Pacifico', cursive;
+  color: var(--col-mar);
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  margin: 0 0 8px;
+}
+.comic-quiz-progreso {
+  font-weight: 700;
+  color: var(--col-rosa);
+}
+
+.comic-quiz-card {
+  background: var(--col-papel);
+  border: 4px solid var(--col-rosa-2);
+  border-radius: var(--r-grande);
+  padding: clamp(24px, 4vw, 36px);
+  width: 100%;
+  max-width: 700px;
+  box-shadow: var(--sombra-suave);
+}
+
+.comic-pregunta {
+  font-size: clamp(1.1rem, 2.4vw, 1.4rem);
+  font-weight: 700;
+  color: var(--col-noche);
+  margin: 0 0 20px;
+  line-height: 1.4;
+}
+
+.comic-opciones {
+  display: grid;
+  gap: 12px;
+}
+.comic-opcion {
+  background: linear-gradient(170deg, #ffeef7, #f3e6ff);
+  border: 3px solid var(--col-lila-2);
+  border-radius: var(--r-medio);
+  padding: 14px 18px;
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: 600;
+  color: var(--col-noche);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.comic-opcion:hover {
+  transform: translateX(4px);
+  border-color: var(--col-rosa);
+  box-shadow: var(--sombra-suave);
+}
+.comic-opcion.acierto {
+  background: linear-gradient(170deg, #fff8d4, #ffe6f3);
+  border-color: var(--col-oro);
+  animation: pop-acierto 0.5s ease;
+}
+.comic-opcion.fallo {
+  background: #f4dada;
+  border-color: #e88;
+  animation: pop-fallo 0.4s ease;
+}
+.comic-opcion:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+@keyframes pop-acierto {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.04); }
+}
+@keyframes pop-fallo {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-6px); }
+  75%      { transform: translateX(6px); }
+}
+
+.comic-quiz-feedback {
+  min-height: 30px;
+  margin-top: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+.comic-quiz-feedback.bien {
+  color: var(--col-rosa);
+  animation: feedback-pop 0.4s ease;
+}
+.comic-quiz-feedback.mal {
+  color: #b3214b;
+}
+@keyframes feedback-pop {
+  0%   { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.comic-vidas {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--col-papel);
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 2px solid var(--col-rosa-2);
+}
+.comic-vidas-label { font-weight: 700; color: var(--col-mar); }
+.comic-vidas-corazones {
+  font-size: 1.4em;
+  color: #ff3366;
+}
+
+/* ----- RESULTADO ----------------------------------------- */
+.comic-resultado {
+  background: var(--col-papel);
+  border: 4px solid var(--col-oro);
+  border-radius: var(--r-grande);
+  padding: clamp(28px, 5vw, 48px);
+  text-align: center;
+  max-width: 540px;
+  width: 100%;
+  box-shadow: var(--sombra-fuerte);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+.comic-resultado.bien {
+  background: linear-gradient(170deg, #fffbe9, #ffe6f3);
+}
+.comic-resultado.mal {
+  border-color: var(--col-lila);
+}
+.comic-resultado-icono {
+  font-size: 4rem;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.15));
+}
+.comic-resultado h2 {
+  font-family: 'Pacifico', cursive;
+  color: var(--col-rosa);
+  margin: 0;
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+}
+.comic-resultado-rang {
+  color: var(--col-mar);
+  font-style: italic;
+  font-weight: 700;
+}
+.comic-resultado-botones {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+/* ----- RESPONSIVE ---------------------------------------- */
+@media (max-width: 600px) {
+  .comic-pdf-cabecera { flex-direction: column; }
+  .comic-pdf-titulo { order: -1; }
+}

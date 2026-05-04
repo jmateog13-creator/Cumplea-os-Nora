@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>🎁 Tu Regalo · Cumple de Nora</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../comun.css" />
+  <link rel="stylesheet" href="regalo.css" />
+</head>
+<body>
+
+  <a class="btn-volver-hub" href="../index.html" title="Volver al hub">⟵ Volver</a>
+
+  <!-- Confeti continuo -->
+  <canvas id="confeti-regalo"></canvas>
+
+  <main class="regalo">
+
+    <!-- Pantalla 1: Caja de regalo cerrada -->
+    <section id="pantalla-caja" class="regalo-pantalla activa">
+      <div class="regalo-cabecera">
+        <h1 class="regalo-titulo">
+          <span>¡Lo conseguiste,</span>
+          <span class="regalo-nora">NORA!</span>
+        </h1>
+        <p class="regalo-sub">Has superado los cuatro retos. Tu regalo está listo 💖</p>
+        <p class="regalo-dedicatoria small">
+          <span class="regalo-dedicatoria-corazon">💖</span>
+          Felicidades de parte de tus
+          <strong>tíos de Benicarló</strong>
+          <span class="regalo-dedicatoria-corazon">💖</span>
+        </p>
+      </div>
+
+      <div class="regalo-npc" id="regalo-npc"></div>
+
+      <button type="button" class="regalo-caja" id="btn-abrir-regalo" aria-label="Abrir regalo">
+        <div class="regalo-caja-tapa"></div>
+        <div class="regalo-caja-cuerpo"></div>
+        <div class="regalo-caja-lazo"></div>
+        <div class="regalo-caja-lazo-vertical"></div>
+        <div class="regalo-caja-glow"></div>
+        <span class="regalo-caja-texto">Pulsa para abrir 🎁</span>
+      </button>
+    </section>
+
+    <!-- Pantalla 2: Vídeo regalo -->
+    <section id="pantalla-video" class="regalo-pantalla">
+      <div class="regalo-video-cabecera">
+        <h1 class="regalo-titulo regalo-titulo-pequeno">
+          🎂 ¡Feliz Cumple, Nora! 🎂
+        </h1>
+        <p class="regalo-dedicatoria">
+          <span class="regalo-dedicatoria-corazon">💖</span>
+          Felicidades de parte de tus<br/>
+          <strong>tíos de Benicarló</strong>
+          <span class="regalo-dedicatoria-corazon">💖</span>
+        </p>
+      </div>
+
+      <div class="regalo-video-marco">
+        <video id="regalo-video" controls playsinline preload="auto">
+          <source src="regalo.mp4" type="video/mp4" />
+          Tu navegador no soporta vídeo.
+        </video>
+        <div class="regalo-video-fallback" id="video-fallback">
+          <h3>🎬 Aquí irá tu vídeo</h3>
+          <p>Coloca el archivo <code>regalo.mp4</code> dentro de la carpeta <strong>Regalo Final/</strong> y aparecerá aquí.</p>
+          <p><a href="regalo.mp4" target="_blank" rel="noopener">Probar a abrir regalo.mp4 en una pestaña nueva</a></p>
+        </div>
+      </div>
+
+      <div class="regalo-video-controles">
+        <button type="button" class="btn-pop outline" id="btn-volver-caja">⟵ Atrás</button>
+        <a class="btn-pop dorado" href="../index.html">🏠 Volver al hub</a>
+      </div>
+
+      <p class="regalo-firma">Hecho con 💖 para Nora · 4 de mayo</p>
+    </section>
+
+  </main>
+
+  <script src="../comun.js"></script>
+  <script src="regalo.js"></script>
+</body>
+</html>
